@@ -11,7 +11,11 @@ Notas de estudio en español. Creadas con Kiro Crew.
 | `temas/03-software-nvidia.md` | CUDA, Triton, TensorRT, NGC, productos por industria |
 | `temas/04-operaciones-y-monitoreo.md` | DCGM, NVML, Nsight, Kubernetes, Slurm, MIG, vGPU |
 | `temas/05-fundamentos-de-ia.md` | Overfitting, datos, ciclo de vida, borde vs nube |
-| `preguntas/banco-de-preguntas.md` | Preguntas de práctica con respuestas |
+| `preguntas/01-infraestructura.md` | 18 preguntas (INF-01 a INF-18) |
+| `preguntas/02-conocimientos-de-ia.md` | 39 preguntas (IA-01 a IA-39) |
+| `preguntas/03-operaciones.md` | 22 preguntas (OPS-01 a OPS-22) |
+
+Progreso: 79 de 100 preguntas. Faltan 21 de infraestructura (meta: 40).
 | `infografias/` | Infografías (guardar aquí las imágenes para Medium) |
 
 ## Áreas del examen (aproximado, confirmar en la página oficial)
