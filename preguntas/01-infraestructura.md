@@ -1,4 +1,4 @@
-# Infraestructura (18 preguntas)
+# Infraestructura (39 preguntas)
 
 Preguntas originales de práctica. Respuesta y razón debajo de cada una.
 
@@ -188,3 +188,215 @@ Las GPUs esperan datos del almacenamiento NVMe y la CPU está saturada copiándo
 - D) TensorRT
 
 **Respuesta: B.** GPUDirect Storage lleva los datos del disco a la GPU sin pasar por la CPU (API cuFile, módulo `nvidia-fs`).
+
+## Preguntas nuevas
+
+### INF-19
+Un servidor no responde por red ni por su sistema operativo y debes verlo y encenderlo a distancia. ¿Qué usas?
+
+- A) Un driver CUDA
+- B) Un contenedor de NGC
+- C) El BMC, un chip de gestión con su propia red que funciona aunque el sistema operativo esté caído
+- D) NCCL
+
+**Respuesta: C.** El BMC (Baseboard Management Controller) permite encender, apagar, ver sensores y la consola, sin depender del sistema operativo.
+
+### INF-20
+¿Qué es una red de gestión fuera de banda (out-of-band)?
+
+- A) Una red aparte, solo para administrar servidores y switches, separada del tráfico de datos
+- B) La red InfiniBand del entrenamiento
+- C) Una red Wi-Fi para usuarios
+- D) La red de almacenamiento
+
+**Respuesta: A.** Aunque la red de datos falle o se sature, la red fuera de banda sigue permitiendo administrar los equipos (por ejemplo, el BMC).
+
+### INF-21
+Una red InfiniBand nueva no sube y los enlaces no se activan. ¿Qué falta?
+
+- A) Una licencia vGPU
+- B) El módulo MIG
+- C) Un contenedor
+- D) Un Subnet Manager en ejecución
+
+**Respuesta: D.** El Subnet Manager (por ejemplo OpenSM o UFM) asigna direcciones y rutas. Sin él, la red no funciona.
+
+### INF-22
+¿Cómo se llama InfiniBand de 400 Gb/s por puerto?
+
+- A) HDR
+- B) NDR
+- C) EDR
+- D) QDR
+
+**Respuesta: B.** EDR es 100 Gb/s, HDR es 200 Gb/s y NDR es 400 Gb/s.
+
+### INF-23
+¿Qué chip permite que las 8 GPUs de un DGX hablen todas con todas a máxima velocidad?
+
+- A) NVSwitch
+- B) BlueField
+- C) ConnectX
+- D) Grace
+
+**Respuesta: A.** NVSwitch conecta todas las GPUs con todas por NVLink.
+
+### INF-24
+Una H100 se une a otras por NVLink a 900 GB/s. PCIe Gen5 x16 da unos 64 GB/s por sentido. ¿Cómo se comparan?
+
+- A) Son parecidos
+- B) NVLink es más lento
+- C) NVLink es más de 10 veces más rápido
+- D) NVLink solo une CPUs
+
+**Respuesta: C.** 900 dividido entre 64 es cerca de 14. Por eso existe NVLink: PCIe es cuello de botella entre GPUs.
+
+### INF-25
+Una GPU PCIe Gen5 está en una ranura x4 y rinde menos de lo esperado. ¿Por qué?
+
+- A) Falta CUDA
+- B) El driver es viejo
+- C) Falta MIG
+- D) Pocos carriles (lanes) limitan el ancho de banda
+
+**Respuesta: D.** Una GPU usa normalmente x16. Con x4 tiene la cuarta parte de los carriles.
+
+### INF-26
+¿Qué contiene un rack GB200 NVL72?
+
+- A) 8 GPUs y 2 CPUs
+- B) 36 CPUs Grace y 72 GPUs Blackwell en un solo dominio NVLink
+- C) 72 CPUs y 8 GPUs
+- D) 72 servidores independientes
+
+**Respuesta: B.** Las 72 GPUs actúan como una sola GPU grande. El rack se enfría con líquido.
+
+### INF-27
+¿Qué arquitectura de GPU sucede a Hopper (H100)?
+
+- A) Ampere
+- B) Volta
+- C) Blackwell
+- D) Turing
+
+**Respuesta: C.** El orden es Ampere (A100), Hopper (H100), Blackwell (B200). Blackwell agrega FP4 y NVLink 5.
+
+### INF-28
+¿Qué diferencia a MIG de vGPU?
+
+- A) MIG divide la GPU por hardware. vGPU la reparte entre máquinas virtuales por software en el hipervisor y requiere licencia.
+- B) Son lo mismo
+- C) MIG necesita un hipervisor y vGPU no
+- D) vGPU solo funciona en la nube
+
+**Respuesta: A.** MIG es hardware y sirve para contenedores. vGPU es software y sirve para máquinas virtuales.
+
+### INF-29
+Una universidad tiene 40 máquinas virtuales de estudiantes y 5 GPUs. ¿Qué usa para repartir las GPUs entre las VMs?
+
+- A) NVLink
+- B) NVSwitch
+- C) GPUDirect
+- D) NVIDIA vGPU
+
+**Respuesta: D.** vGPU reparte una GPU entre varias máquinas virtuales. Productos: vCS (cálculo e IA), vWS (estación gráfica), vPC (escritorios).
+
+### INF-30
+Un equipo necesita el rendimiento total de una GPU dentro de una sola máquina virtual. ¿Qué usa?
+
+- A) Time-slicing
+- B) Passthrough
+- C) DPU
+- D) Un switch
+
+**Respuesta: B.** Passthrough asigna una GPU entera a una VM, sin compartir.
+
+### INF-31
+Una cámara en una fábrica detecta defectos al instante y la red es inestable. ¿Dónde conviene correr el modelo?
+
+- A) En el borde (edge), cerca de la cámara
+- B) En la nube
+- C) En un SuperPOD
+- D) En otra región
+
+**Respuesta: A.** El borde da baja latencia y funciona sin internet. Se suele entrenar en la nube y inferir en el borde.
+
+### INF-32
+Un robot pequeño necesita inferencia en el borde, con poco consumo de energía. ¿Qué plataforma elige?
+
+- A) DGX B200
+- B) SuperPOD
+- C) Jetson
+- D) HGX
+
+**Respuesta: C.** Jetson es la plataforma de NVIDIA para el borde y la robótica.
+
+### INF-33
+Un auto autónomo ya tiene el modelo entrenado y debe correrlo dentro del coche. ¿Qué plataforma de NVIDIA usa?
+
+- A) DGX H100
+- B) SuperPOD
+- C) BlueField
+- D) DRIVE Orin o DRIVE Thor
+
+**Respuesta: D.** Se entrena en DGX y se corre en DRIVE.
+
+### INF-34
+Una tienda en línea quiere recomendar productos con GPU, desde preparar datos hasta servir el modelo. ¿Qué framework usa?
+
+- A) Riva
+- B) Merlin
+- C) Clara
+- D) Omniverse
+
+**Respuesta: B.** Merlin es el framework de NVIDIA para sistemas de recomendación (NVTabular, HugeCTR y Triton).
+
+### INF-35
+Un hospital quiere detectar tumores en tomografías con IA. ¿Qué plataforma de NVIDIA usa?
+
+- A) Clara
+- B) Riva
+- C) Merlin
+- D) Metropolis
+
+**Respuesta: A.** Clara es la plataforma de salud. Riva es voz, Merlin es recomendación y Metropolis es video.
+
+### INF-36
+Una cadena de tiendas quiere analizar el video de sus cámaras para contar clientes y detectar filas. ¿Qué usa?
+
+- A) Riva
+- B) Merlin
+- C) Metropolis
+- D) Clara
+
+**Respuesta: C.** Metropolis es para video inteligente en tiendas, ciudades y fábricas.
+
+### INF-37
+¿Qué es Magnum IO?
+
+- A) Una GPU
+- B) Un tipo de memoria
+- C) Un modelo de lenguaje
+- D) Un conjunto de tecnologías de NVIDIA para acelerar el movimiento de datos
+
+**Respuesta: D.** Incluye GPUDirect RDMA, GPUDirect Storage, NCCL, SHARP y UCX. Quita cuellos de botella de entrada y salida.
+
+### INF-38
+Una empresa va a instalar un rack GB200 NVL72. ¿Qué debe preparar en el centro de datos?
+
+- A) Solo más puertos Wi-Fi
+- B) Mucha potencia por rack y enfriamiento líquido
+- C) Cables más cortos
+- D) Nada especial
+
+**Respuesta: B.** Una GPU de esa potencia produce mucho calor. Se revisan la energía, el enfriamiento y la red antes de comprar.
+
+### INF-39
+Cientos de nodos de entrenamiento deben leer el mismo dataset a la vez con alto rendimiento. ¿Qué tipo de almacenamiento conviene?
+
+- A) El disco local de un nodo
+- B) Una memoria USB
+- C) Un sistema de archivos paralelo compartido (por ejemplo Lustre o GPFS)
+- D) Correo electrónico
+
+**Respuesta: C.** Un sistema de archivos paralelo reparte la lectura entre muchos servidores de almacenamiento.
