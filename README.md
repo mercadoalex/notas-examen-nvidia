@@ -1,0 +1,47 @@
+# Notas para NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO)
+
+Notas de estudio en español. Creadas con Kiro Crew.
+
+## Estructura
+
+| Carpeta o archivo | Contenido |
+|---|---|
+| `temas/01-infraestructura.md` | GPUs, NVLink, PCIe, Grace, DGX, SuperPOD, energía |
+| `temas/02-redes-y-datos.md` | InfiniBand, RoCE, PFC/ECN, RDMA, GPUDirect, DPU, Magnum IO |
+| `temas/03-software-nvidia.md` | CUDA, Triton, TensorRT, NGC, productos por industria |
+| `temas/04-operaciones-y-monitoreo.md` | DCGM, NVML, Nsight, Kubernetes, Slurm, MIG, vGPU |
+| `temas/05-fundamentos-de-ia.md` | Overfitting, datos, ciclo de vida, borde vs nube |
+| `preguntas/banco-de-preguntas.md` | Preguntas de práctica con respuestas |
+| `infografias/` | Infografías (guardar aquí las imágenes para Medium) |
+
+## Áreas del examen (aproximado, confirmar en la página oficial)
+
+| Área | Peso |
+|---|---|
+| Infraestructura de IA | ~40% |
+| Conocimientos esenciales de IA | ~38% |
+| Operaciones de IA | ~22% |
+
+## Temas que salieron en el examen real
+
+Anotados por quien lo presentó el 2026-12-16.
+
+| Tema | Estado de repaso |
+|---|---|
+| Infraestructura y hardware (coche autónomo, producto por caso de uso) | Mucho. Repasar. |
+| InfiniBand | Repasar más |
+| GPUDirect (RDMA, Storage, P2P) | Repasar |
+| NVLink | Repasar |
+| PCIe | Repasar |
+| CPU Grace | Repasar |
+| NVIDIA Merlin | Repasar |
+| RoCE | Repasar |
+| CUDA vs Triton | Repasar |
+| Borde vs nube | Repasar |
+| Monitoreo además de DCGM | Repasar |
+| Virtualización (vGPU, MIG) | Repasar |
+| Clara (salud) | Repasar |
+| Magnum IO | Repasar |
+| DPU (para qué sirve) | Repasar |
+| Permisos de lectura y escritura en entrenamiento | Repasar |
+| Slurm vs Kubernetes | Una sola pregunta |
