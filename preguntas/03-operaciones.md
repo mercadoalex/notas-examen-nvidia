@@ -1,4 +1,4 @@
-# Operaciones (22 preguntas)
+# Operaciones (32 preguntas)
 
 Preguntas originales de práctica. Respuesta y razón debajo de cada una.
 
@@ -221,3 +221,105 @@ Un programa en Python debe leer la temperatura y el uso de las GPUs. ¿Qué API 
 - D) NIM
 
 **Respuesta: B.** NVML (NVIDIA Management Library) es la librería base de gestión. `nvidia-smi` y DCGM se apoyan en ella.
+
+## Preguntas nuevas
+
+### OPS-23
+¿Qué permite el NVIDIA Container Toolkit?
+
+- A) Dividir la GPU en instancias
+- B) Cifrar imágenes
+- C) Que los contenedores usen las GPUs del servidor
+- D) Servir modelos
+
+**Respuesta: C.** El toolkit conecta el contenedor con el driver y las GPUs del nodo. El GPU Operator lo instala en Kubernetes.
+
+### OPS-24
+¿Qué es un contenedor?
+
+- A) Una máquina virtual completa con su propio kernel
+- B) Un tipo de GPU
+- C) Un disco
+- D) Un paquete con la aplicación y sus dependencias que comparte el kernel del servidor
+
+**Respuesta: D.** Es más liviano que una máquina virtual y arranca rápido. Docker es la herramienta más conocida.
+
+### OPS-25
+Un clúster compartido tiene trabajos largos y cortos esperando. ¿Qué hace un planificador de trabajos (job scheduler) como Slurm?
+
+- A) Asigna recursos y ordena los trabajos según prioridad y disponibilidad
+- B) Cifra los datos
+- C) Entrena los modelos
+- D) Mide la temperatura
+
+**Respuesta: A.** Evita que los trabajos choquen y aprovecha mejor las GPUs.
+
+### OPS-26
+En Kubernetes, ¿cómo pide un pod 2 GPUs?
+
+- A) En el nombre del pod
+- B) Con `resources.limits: nvidia.com/gpu: 2`
+- C) Con `nvidia-smi`
+- D) Con un Ingress
+
+**Respuesta: B.** El device plugin anuncia el recurso `nvidia.com/gpu` y el pod lo pide en sus límites.
+
+### OPS-27
+Quieres que solo los pods de IA corran en los nodos con GPU y que otros pods no los ocupen. ¿Qué usas?
+
+- A) Ingress
+- B) Time-slicing
+- C) HPA
+- D) Taints en los nodos y tolerations en los pods de IA
+
+**Respuesta: D.** El taint repele a los pods que no lo toleran. Solo los pods con la toleration entran al nodo con GPU.
+
+### OPS-28
+¿Cuál es una causa común de baja utilización de GPU?
+
+- A) Demasiada VRAM libre
+- B) Usar NVLink
+- C) Un pipeline de datos lento o un lote muy pequeño
+- D) Usar TensorRT
+
+**Respuesta: C.** La GPU espera datos o recibe trabajo en porciones demasiado pequeñas.
+
+### OPS-29
+¿Qué comando muestra las instancias de GPU de MIG?
+
+- A) `nvidia-smi mig -lgi`
+- B) `squeue`
+- C) `dcgmi diag`
+- D) `kubectl logs`
+
+**Respuesta: A.** `-lgi` lista las instancias de GPU (GPU instances).
+
+### OPS-30
+¿Qué hace `dcgmi dmon`?
+
+- A) Reinicia la GPU
+- B) Muestra métricas de la GPU en vivo, como uso y temperatura
+- C) Instala el driver
+- D) Divide la GPU
+
+**Respuesta: B.** `dcgmi dmon` es el monitor en vivo. `dcgmi diag` es el diagnóstico de salud.
+
+### OPS-31
+¿Qué hace el modo de persistencia (`nvidia-smi -pm 1`)?
+
+- A) Apaga la GPU
+- B) Activa MIG
+- C) Mantiene el driver cargado y reduce el tiempo de arranque de cada trabajo
+- D) Cifra la memoria
+
+**Respuesta: C.** Sin persistencia, el driver se descarga cuando no hay procesos y cada trabajo paga el costo de cargarlo.
+
+### OPS-32
+Un contenedor con una versión nueva de CUDA falla en un nodo con un driver muy viejo. ¿Qué haces?
+
+- A) Instalar más RAM
+- B) Cambiar la GPU
+- C) Subir el lote
+- D) Actualizar el driver del nodo a una versión compatible con esa CUDA
+
+**Respuesta: D.** El driver debe ser igual o más nuevo que lo que pide la versión de CUDA.

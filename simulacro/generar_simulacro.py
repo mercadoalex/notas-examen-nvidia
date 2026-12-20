@@ -100,6 +100,7 @@ function home(){
   clearInterval(tick);app.innerHTML='';
   app.append(el('h1',null,'Simulacro NCA-AIIO'));
   app.append(el('p','muted','Banco de '+Q.length+' preguntas originales de práctica. Elige un modo.'));
+  try{const h=JSON.parse(localStorage.getItem('nca_hist')||'[]');if(h.length){app.append(el('h2',null,'Intentos anteriores'));h.slice(-5).forEach(function(x){app.append(el('p','muted',x));});}}catch(e){}
   const full=Math.round(Q.length*1.2);
   const modes=[
     {t:'Examen: 50 preguntas, 60 min',n:50,min:60},
@@ -168,6 +169,11 @@ function finish(){
   app.append(el('h1',null,'Resultado: '+ok+' de '+S.qs.length+' ('+pct+'%)'));
   app.append(el('p','muted','Tiempo usado: '+mins+' min'));
   for(const k in by){const a=by[k][0],b=by[k][1];if(b)app.append(el('p',null,AREA[k]+': '+a+' de '+b+' ('+Math.round(100*a/b)+'%)'));}
+  const ids=wrong.map(function(w){return w[0].id;}).join(', ');
+  const sum='Simulacro NCA-AIIO '+new Date().toLocaleDateString('es-MX')+': '+ok+' de '+S.qs.length+' ('+pct+'%). '+Object.keys(by).filter(function(k){return by[k][1];}).map(function(k){return AREA[k]+' '+by[k][0]+'/'+by[k][1];}).join(', ')+'. Fallos: '+(ids||'ninguno')+'.';
+  try{const h=JSON.parse(localStorage.getItem('nca_hist')||'[]');h.push(sum);localStorage.setItem('nca_hist',JSON.stringify(h));}catch(e){}
+  app.append(el('h2',null,'Resumen para pegar en el chat'));
+  const ta=el('textarea');ta.readOnly=true;ta.value=sum;ta.rows=4;ta.style.width='100%';app.append(ta);
   if(wrong.length)app.append(el('h2',null,'Para repasar'));
   wrong.forEach(function(w){
     const q=w[0],mine=w[1];

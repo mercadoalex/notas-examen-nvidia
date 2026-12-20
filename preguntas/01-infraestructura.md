@@ -1,4 +1,4 @@
-# Infraestructura (39 preguntas)
+# Infraestructura (40 preguntas)
 
 Preguntas originales de práctica. Respuesta y razón debajo de cada una.
 
@@ -400,3 +400,13 @@ Cientos de nodos de entrenamiento deben leer el mismo dataset a la vez con alto 
 - D) Correo electrónico
 
 **Respuesta: C.** Un sistema de archivos paralelo reparte la lectura entre muchos servidores de almacenamiento.
+
+### INF-40
+¿Qué tipo de memoria va pegada a la GPU y da un ancho de banda muy alto, clave para entrenar modelos grandes?
+
+- A) HBM
+- B) DDR4 del servidor
+- C) Un SSD
+- D) Un disco duro
+
+**Respuesta: A.** HBM (High Bandwidth Memory) se apila junto al chip de la GPU. Mientras más HBM y ancho de banda, más grande el modelo que cabe y más rápido corre.

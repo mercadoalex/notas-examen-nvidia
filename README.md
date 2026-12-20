@@ -11,11 +11,12 @@ Notas de estudio en español. Creadas con Kiro Crew.
 | `temas/03-software-nvidia.md` | CUDA, Triton, TensorRT, NGC, productos por industria |
 | `temas/04-operaciones-y-monitoreo.md` | DCGM, NVML, Nsight, Kubernetes, Slurm, MIG, vGPU |
 | `temas/05-fundamentos-de-ia.md` | Overfitting, datos, ciclo de vida, borde vs nube |
-| `preguntas/01-infraestructura.md` | 39 preguntas (INF-01 a INF-39) |
+| `temas/06-siglas.md` | Cuadro de siglas para memorizar |
+| `preguntas/01-infraestructura.md` | 40 preguntas (INF-01 a INF-40) |
 | `preguntas/02-conocimientos-de-ia.md` | 39 preguntas (IA-01 a IA-39) |
-| `preguntas/03-operaciones.md` | 22 preguntas (OPS-01 a OPS-22) |
+| `preguntas/03-operaciones.md` | 32 preguntas (OPS-01 a OPS-32) |
 
-Progreso: 100 preguntas (39 infraestructura, 39 conocimientos de IA, 22 operaciones).
+Progreso: 111 preguntas (40 infraestructura, 39 conocimientos de IA, 32 operaciones).
 
 Simulacro con tiempo: abre `simulacro/simulacro.html` en el navegador. Lo genera `simulacro/generar_simulacro.py` a partir de los archivos de `preguntas/`.
 | `infografias/` | Infografías (guardar aquí las imágenes para Medium) |
