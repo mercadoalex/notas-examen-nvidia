@@ -50,6 +50,27 @@ Entrenar y inferir son dos momentos distintos:
 
 ## Capítulo 2. Una GPU no alcanza, así que juntamos varias en un servidor
 
+**Antes de seguir: ¿qué es físicamente una GPU?**
+
+Una GPU es un **chip físico**: un pedazo de silicio, más o menos del tamaño de una galleta, con miles de núcleos. Se vende de dos formas:
+
+| Formato | Qué es |
+|---|---|
+| Tarjeta | Una placa con el chip y su memoria. Se conecta a la ranura PCIe del servidor. |
+| Módulo SXM | El chip y su memoria en un módulo que se atornilla a la placa del servidor (DGX y HGX), con NVLink |
+
+Cada GPU lleva **su propia memoria** pegada al chip. Esa memoria no se comparte con otras GPUs. Lo que no cabe ahí, esa GPU no lo puede usar.
+
+Tres preguntas que suelen surgir:
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿La GPU siempre es física? | El **chip** siempre es físico. Pero puede **presentarse como varias GPUs más chicas**: MIG la parte por hardware y vGPU la reparte entre máquinas virtuales por software. |
+| ¿Puede ser virtual? | Sí, pero una "GPU virtual" es solo **una porción de un chip real**. No existe sin chip. |
+| ¿Puede estar distribuida? | Un chip no se reparte entre servidores. Lo que se distribuye es el **trabajo**: varias GPUs, en el mismo servidor o en otros, cooperan. En un rack GB200 NVL72, 72 GPUs funcionan *como si* fueran una sola grande, pero siguen siendo 72 chips unidos por NVLink. |
+
+La regla corta: **la GPU es un chip real. Se puede partir en pedazos (MIG, vGPU) y se pueden juntar muchas para que trabajen en equipo.**
+
 **El problema.** El modelo no cabe en la memoria de una GPU, y una sola GPU sería muy lenta.
 
 **La solución: varias GPUs en un servidor.** NVIDIA vende ese servidor ya armado: el **DGX (línea de servidores de IA de NVIDIA, listos para usar)**, con 8 GPUs. Otras marcas (Dell, HPE) usan la placa de 8 GPUs de NVIDIA, que se llama **HGX (placa de 8 GPUs de NVIDIA que usan otras marcas de servidores)**.

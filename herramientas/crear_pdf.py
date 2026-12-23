@@ -8,6 +8,7 @@ Necesita pandoc y Google Chrome.
 import pathlib
 import re
 import subprocess
+import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -39,8 +40,21 @@ def main():
         "--metadata", "title=Notas de estudio NCA-AIIO", "--metadata", "lang=es",
         "--css", str(HERE / "pdf.css"), "--resource-path", str(ROOT), "-o", str(html)], check=True, cwd=ROOT)
     pdf = OUT / "notas-nca-aiio.pdf"
-    subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf}", html.as_uri()], check=True)
+    if pdf.exists():
+        pdf.unlink()
+    args = ["--headless", "--disable-gpu", "--no-pdf-header-footer",
+            f"--user-data-dir={OUT / '.chrome-tmp'}", f"--print-to-pdf={pdf}", html.as_uri()]
+    try:
+        subprocess.run([CHROME] + args, check=True, capture_output=True)
+    except (subprocess.CalledProcessError, OSError):
+        # Dentro de un sandbox Chrome no arranca. Lo lanza el sistema con "open".
+        subprocess.run(["open", "-n", "-a", "Google Chrome", "--args"] + args, check=True)
+        for _ in range(60):
+            if pdf.exists() and pdf.stat().st_size > 0:
+                break
+            time.sleep(1)
+    if not pdf.exists():
+        raise SystemExit("No se pudo crear el PDF. Abre el HTML y usa Cmd+P, Guardar como PDF.")
     print("ok", pdf)
 
 
