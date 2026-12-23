@@ -22,6 +22,8 @@ SuperPOD: unidades de 32 DGX (256 GPUs). Red de cómputo (InfiniBand) y red de a
 
 ## PCIe vs NVLink
 
+![Qué conecta qué: NVLink-C2C, NVLink, PCIe e InfiniBand](../infografias/enlaces.png)
+
 | | PCIe | NVLink |
 |---|---|---|
 | Une | CPU con GPU, NIC, SSD | GPU con GPU |

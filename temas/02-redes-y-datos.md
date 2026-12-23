@@ -48,6 +48,8 @@ Spectrum-X: Ethernet optimizado para IA (switches Spectrum-4 + BlueField-3 / Sup
 
 ## GPUDirect
 
+![GPUDirect: el dato salta la CPU](../infografias/gpudirect.png)
+
 | Nombre | Mueve datos entre | Qué hay que activar |
 |---|---|---|
 | GPUDirect RDMA | GPU y tarjeta de red (otro servidor) | Módulo `nvidia-peermem` |

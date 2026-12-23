@@ -41,6 +41,8 @@ Hasta 7 partes en A100 y H100 (la A100 tiene 7 bloques de cálculo). Se activa p
 
 ## Kubernetes
 
+![Entrenamiento e inferencia en Kubernetes](../infografias/flujo-entrenamiento-inferencia.png)
+
 | Pieza | Función |
 |---|---|
 | GPU Operator | Instala driver, container toolkit, device plugin |

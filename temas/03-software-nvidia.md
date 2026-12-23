@@ -18,6 +18,8 @@ El driver y la versión de CUDA deben combinar.
 
 ## CUDA vs Triton
 
+![De la petición a la GPU: Triton, TensorRT, CUDA, driver y GPU](../infografias/pila-de-software.png)
+
 | | CUDA | Triton Inference Server |
 |---|---|---|
 | Capa | Base, cerca de la GPU | Encima, cerca del usuario |
@@ -68,6 +70,8 @@ Framework de sistemas de recomendación en GPU. Tablas de embeddings muy grandes
 | Triton | Servir |
 
 ## Virtualización
+
+![MIG vs vGPU](../infografias/mig-vs-vgpu.png)
 
 | Tecnología | Cómo | Aislamiento |
 |---|---|---|

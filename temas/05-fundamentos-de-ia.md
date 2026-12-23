@@ -12,6 +12,8 @@
 
 ## Overfitting y underfitting
 
+![Overfitting: cuándo parar](../infografias/overfitting.png)
+
 | Caso | Entrenamiento | Datos nuevos |
 |---|---|---|
 | Overfitting (memoriza) | Muy bien | Mal |

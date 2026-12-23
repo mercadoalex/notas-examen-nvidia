@@ -29,6 +29,14 @@ Simulacro con tiempo: abre `simulacro/simulacro.html` en el navegador. Lo genera
 | Conocimientos esenciales de IA | ~38% |
 | Operaciones de IA | ~22% |
 
+## Imágenes
+
+Los diagramas están en `infografias/` (SVG y PNG). Los genera `infografias/generar_imagenes.py`.
+
+![Entrenamiento e inferencia en Kubernetes](infografias/flujo-entrenamiento-inferencia.png)
+
+![Qué conecta qué](infografias/enlaces.png)
+
 ## Temas que salieron en el examen real
 
 Anotados por quien lo presentó el 2026-12-16.
