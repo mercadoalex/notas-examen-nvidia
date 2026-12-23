@@ -4,22 +4,22 @@
 [Inicio](../README.md) · [Historia](00-la-historia-completa.md) · [Resumen](07-resumen-una-pagina.md) · [Infraestructura](01-infraestructura.md) · [Redes y datos](02-redes-y-datos.md) · [Software](03-software-nvidia.md) · **Operaciones** · [IA](05-fundamentos-de-ia.md) · [Siglas](06-siglas.md) · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
 <!-- /nav -->
 
-> **En la historia:** capítulos 6 y 9 de `00-la-historia-completa.md`. Cuando el clúster ya existe, hay que organizar quién usa qué (Slurm, Kubernetes, GPU Operator) y mantenerlo sano (DCGM, Prometheus, errores XID). Esta es el área más chica del examen (22%), pero casi todo son casos de "¿qué haces cuando algo falla?".
+> **En la historia:** capítulos 6 y 9 de `00-la-historia-completa.md`. Cuando el clúster ya existe, hay que organizar quién usa qué (Slurm (planificador que reparte trabajos por lotes en un clúster), Kubernetes (sistema que organiza y reparte contenedores en muchos servidores), GPU (Graphics Processing Unit: chip con miles de núcleos que hace muchos cálculos a la vez) Operator) y mantenerlo sano (DCGM (Data Center GPU Manager), Prometheus (sistema que guarda métricas), errores XID (código de error que el driver de NVIDIA escribe cuando la GPU falla)). Esta es el área más chica del examen (22%), pero casi todo son casos de "¿qué haces cuando algo falla?".
 
 ## Herramientas
 
 | Herramienta | Qué mira | Nivel |
 |---|---|---|
 | `nvidia-smi` | Estado rápido de la GPU. Es un comando (System Management Interface). | Un nodo |
-| NVML | Librería base de gestión. `nvidia-smi` y DCGM se apoyan en ella. `pynvml` en Python. | API |
+| NVML (NVIDIA Management Library: librería para consultar y gestionar GPUs) | Librería base de gestión. `nvidia-smi` y DCGM se apoyan en ella. `pynvml` en Python. | API |
 | DCGM | Data Center GPU Manager. Salud, métricas, diagnóstico (`dcgmi diag`). | Clúster |
 | DCGM Exporter | Publica métricas para Prometheus (puerto 9400). Lo instala el GPU Operator. | Clúster |
-| Prometheus + Grafana | Guardar y graficar | Clúster |
-| Nsight Systems | Línea de tiempo de CPU, GPU y red | Aplicación |
+| Prometheus + Grafana (herramienta que dibuja gráficas) | Guardar y graficar | Clúster |
+| Nsight Systems | Línea de tiempo de CPU (Central Processing Unit), GPU y red | Aplicación |
 | Nsight Compute | Detalle de un kernel de GPU | Aplicación |
-| UFM | Red InfiniBand | Red |
+| UFM (Unified Fabric Manager: gestiona la red InfiniBand) | Red InfiniBand (red de alto rendimiento y baja latencia para clústeres) | Red |
 | NetQ | Switches Ethernet | Red |
-| Base Command, Mission Control | Gestión del clúster DGX | Clúster |
+| Base Command, Mission Control | Gestión del clúster DGX (línea de servidores de IA de NVIDIA, listos para usar) | Clúster |
 
 | Quiero saber | Uso |
 |---|---|
@@ -43,7 +43,7 @@ Mensajes de error del driver, con número. Se ven en `dmesg` y en DCGM.
 
 ## MIG
 
-Hasta 7 partes en A100 y H100 (la A100 tiene 7 bloques de cálculo). Se activa por GPU y luego se crean instancias (`nvidia-smi mig -cgi 1g.5gb -C`). Por Kubernetes: MIG Manager del GPU Operator.
+Hasta 7 partes en A100 y H100 (la A100 tiene 7 bloques de cálculo). Se activa por GPU y luego se crean instancias (`nvidia-smi mig -cgi 1g.5gb -C`). Por Kubernetes: MIG (Multi-Instance GPU: parte una GPU en instancias aisladas) Manager del GPU Operator.
 
 ## Kubernetes
 
@@ -56,7 +56,7 @@ Hasta 7 partes en A100 y H100 (la A100 tiene 7 bloques de cálculo). Se activa p
 | DCGM Exporter | Métricas |
 | Kueue, Volcano, Run:ai | Colas de trabajos (opcionales) |
 | Kubeflow Training Operator | PyTorchJob |
-| HPA | Escala los pods de inferencia |
+| HPA (Horizontal Pod Autoscaler: crea más réplicas cuando sube la carga) | Escala los pods de inferencia |
 | KServe | Servir modelos (opcional) |
 
 Para actualizar un driver: drenar el nodo, actualizar, devolverlo al clúster.
@@ -65,7 +65,7 @@ Para actualizar un driver: drenar el nodo, actualizar, devolverlo al clúster.
 
 | | Slurm | Kubernetes |
 |---|---|---|
-| Para | Trabajos por lotes de HPC | Servicios y contenedores |
+| Para | Trabajos por lotes de HPC (High Performance Computing: cómputo de alto rendimiento) | Servicios y contenedores |
 | Comando de cola | `squeue` | `kubectl get pods` |
 
 Pueden usarse juntos. Salió solo una pregunta.

@@ -4,15 +4,15 @@
 [Inicio](../README.md) · [Historia](00-la-historia-completa.md) · [Resumen](07-resumen-una-pagina.md) · **Infraestructura** · [Redes y datos](02-redes-y-datos.md) · [Software](03-software-nvidia.md) · [Operaciones](04-operaciones-y-monitoreo.md) · [IA](05-fundamentos-de-ia.md) · [Siglas](06-siglas.md) · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
 <!-- /nav -->
 
-> **En la historia:** capítulos 2, 4 y 5 de `00-la-historia-completa.md`. Una GPU no alcanza, así que se juntan varias en un servidor (DGX, HGX) y se unen con NVLink. Después llega Grace, que une la CPU con la GPU. Al final está el mundo físico: energía, calor y administración remota. Aquí están los detalles de cada pieza.
+> **En la historia:** capítulos 2, 4 y 5 de `00-la-historia-completa.md`. Una GPU (Graphics Processing Unit: chip con miles de núcleos que hace muchos cálculos a la vez) no alcanza, así que se juntan varias en un servidor (DGX (línea de servidores de IA de NVIDIA, listos para usar), HGX (placa de 8 GPUs de NVIDIA que usan otras marcas de servidores)) y se unen con NVLink (enlace muy rápido entre GPUs). Después llega Grace (CPU de NVIDIA basada en Arm), que une la CPU (Central Processing Unit: el procesador general del computador) con la GPU. Al final está el mundo físico: energía, calor y administración remota. Aquí están los detalles de cada pieza.
 
 ## GPUs por generación
 
 | Arquitectura | GPU | Dato |
 |---|---|---|
-| Ampere | A100 | MIG hasta 7 instancias. NVLink 600 GB/s. |
-| Hopper | H100 | NVLink 900 GB/s. FP8. |
-| Blackwell | B200 | NVLink 5 a 1.8 TB/s. FP4. |
+| Ampere | A100 | MIG (Multi-Instance GPU: parte una GPU en instancias aisladas) hasta 7 instancias. NVLink 600 GB/s. |
+| Hopper | H100 | NVLink 900 GB/s. FP8 (Floating Point de 8 bits). |
+| Blackwell | B200 | NVLink 5 a 1.8 TB/s. FP4 (Floating Point de 4 bits). |
 
 ## Sistemas
 
@@ -21,7 +21,7 @@
 | DGX | Servidor de IA de NVIDIA, 8 GPUs unidas por NVLink |
 | HGX | Placa de 8 GPUs que usan otras marcas (Dell, HPE) |
 | DGX Station | Equipo de escritorio para desarrollo |
-| DGX SuperPOD | Clúster grande de DGX con diseño de referencia |
+| DGX SuperPOD (clúster grande de servidores DGX con diseño probado por NVIDIA) | Clúster grande de DGX con diseño de referencia |
 | GB200 NVL72 | Rack con 36 CPUs Grace y 72 GPUs Blackwell, enfriado por líquido |
 
 SuperPOD: unidades de 32 DGX (256 GPUs). Red de cómputo (InfiniBand) y red de almacenamiento separadas.
@@ -30,9 +30,9 @@ SuperPOD: unidades de 32 DGX (256 GPUs). Red de cómputo (InfiniBand) y red de a
 
 ![Qué conecta qué: NVLink-C2C, NVLink, PCIe e InfiniBand](../infografias/enlaces.png)
 
-| | PCIe | NVLink |
+| | PCIe (Peripheral Component Interconnect Express: el camino que une la CPU con la GPU, la red y los discos) | NVLink |
 |---|---|---|
-| Une | CPU con GPU, NIC, SSD | GPU con GPU |
+| Une | CPU con GPU, NIC (Network Interface Card), SSD | GPU con GPU |
 | Velocidad | Gen4 x16 ~32 GB/s, Gen5 x16 ~64 GB/s por sentido | H100 900 GB/s |
 | Formato de GPU | Tarjeta PCIe | Módulo SXM (DGX y HGX) |
 
@@ -53,10 +53,10 @@ SuperPOD: unidades de 32 DGX (256 GPUs). Red de cómputo (InfiniBand) y red de a
 | Tema | Dato |
 |---|---|
 | Energía | Mucha potencia por rack. Revisar antes de comprar. |
-| PUE | Energía total / energía de los equipos. Más cerca de 1 es mejor. |
-| TDP | Potencia y calor máximos de un chip |
+| PUE (Power Usage Effectiveness: energía total del centro de datos entre la que usan los equipos) | Energía total / energía de los equipos. Más cerca de 1 es mejor. |
+| TDP (Thermal Design Power: calor y potencia máximos de un chip) | Potencia y calor máximos de un chip |
 | Enfriamiento | Aire, o líquido directo al chip (B200, NVL72) |
-| HBM | Memoria muy rápida pegada a la GPU |
+| HBM (High Bandwidth Memory: memoria muy rápida pegada a la GPU) | Memoria muy rápida pegada a la GPU |
 
 ## Hardware por caso de uso
 

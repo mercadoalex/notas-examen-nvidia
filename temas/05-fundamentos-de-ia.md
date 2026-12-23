@@ -12,7 +12,7 @@
 |---|---|---|
 | Qué hace | Ajusta los pesos | Usa el modelo ya entrenado |
 | Dura | Horas o días | Siempre encendida |
-| Red | InfiniBand | Menos exigente |
+| Red | InfiniBand (red de alto rendimiento y baja latencia para clústeres) | Menos exigente |
 | Meta | Terminar rápido | Baja latencia |
 | Si falla | Checkpoint | Réplicas |
 
@@ -51,14 +51,14 @@ Deriva de datos (data drift): los datos reales cambian y el modelo pierde calida
 | Técnica | Qué hace |
 |---|---|
 | Ajuste fino (fine-tuning) | Sigue entrenando un modelo base con datos propios |
-| RAG | Busca documentos al momento y los da al modelo. No reentrena. |
-| Cuantización | Menos bits (FP8, INT8, FP4) para que el modelo quepa y corra más rápido |
+| RAG (Retrieval-Augmented Generation: buscar documentos y luego responder con ellos) | Busca documentos al momento y los da al modelo. No reentrena. |
+| Cuantización | Menos bits (FP8 (Floating Point de 8 bits), INT8 (Integer de 8 bits), FP4 (Floating Point de 4 bits: número con decimales guardado en 4 bits)) para que el modelo quepa y corra más rápido |
 
 ## Paralelismo
 
 | Tipo | Qué reparte |
 |---|---|
-| Data parallelism | Copia el modelo en cada GPU y reparte los datos |
+| Data parallelism | Copia el modelo en cada GPU (Graphics Processing Unit: chip con miles de núcleos que hace muchos cálculos a la vez) y reparte los datos |
 | Model / pipeline parallelism | Reparte las capas entre GPUs |
 
 ## Borde vs nube

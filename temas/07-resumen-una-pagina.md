@@ -8,23 +8,23 @@ Pesos del examen (confirmar en la página oficial): Conocimientos de IA 38%, Inf
 
 ## El hilo en una línea
 
-Una IA necesita mucho cálculo (GPU). Se juntan GPUs en un servidor (NVLink), servidores en un clúster (InfiniBand o RoCE), se les da datos sin esperas (GPUDirect), se comparte el clúster (MIG, Slurm, Kubernetes), se entrena bien, se sirve el modelo (TensorRT, Triton) y se vigila (DCGM).
+Una IA necesita mucho cálculo (GPU). Se juntan GPUs en un servidor (NVLink), servidores en un clúster (InfiniBand (red de alto rendimiento y baja latencia para clústeres) o RoCE (RDMA over Converged Ethernet: RDMA sobre una red Ethernet)), se les da datos sin esperas (GPUDirect), se comparte el clúster (MIG (Multi-Instance GPU), Slurm (planificador que reparte trabajos por lotes en un clúster), Kubernetes (sistema que organiza y reparte contenedores en muchos servidores)), se entrena bien, se sirve el modelo (TensorRT (herramienta que optimiza modelos para que corran más rápido en la GPU), Triton (Triton Inference Server: servidor que sirve modelos en producción)) y se vigila (DCGM).
 
 ## Enlaces: qué conecta qué
 
 | Dónde | Enlace | Velocidad |
 |---|---|---|
-| Grace con GPU (mismo chip) | NVLink-C2C | 900 GB/s |
-| GPU con GPU (mismo servidor) | NVLink + NVSwitch | 900 GB/s (H100), 1.8 TB/s (B200) |
-| CPU con dispositivos | PCIe Gen5 x16 | ~64 GB/s |
+| Grace (CPU de NVIDIA basada en Arm) con GPU (mismo chip) | NVLink-C2C | 900 GB/s |
+| GPU con GPU (mismo servidor) | NVLink + NVSwitch (chip que une todas las GPUs de un servidor entre sí) | 900 GB/s (H100), 1.8 TB/s (B200) |
+| CPU (Central Processing Unit: el procesador general del computador) con dispositivos | PCIe (Peripheral Component Interconnect Express: el camino que une la CPU con la GPU, la red y los discos) Gen5 x16 | ~64 GB/s |
 | Servidor con servidor | InfiniBand o RoCE | NDR 400 Gb/s |
 
 ## Redes
 
-- **RDMA**: leer la memoria remota sin CPU.
+- **RDMA (Remote Direct Memory Access)**: leer la memoria remota sin CPU.
 - **InfiniBand**: sin pérdida de fábrica. Necesita **Subnet Manager**. EDR 100, HDR 200, NDR 400 Gb/s.
-- **RoCE**: RDMA sobre Ethernet. Necesita **PFC** (pausa) y **ECN** (aviso de congestión).
-- **SuperPOD**: red de cómputo y red de almacenamiento separadas.
+- **RoCE**: RDMA sobre Ethernet. Necesita **PFC (Priority Flow Control: pausa el tráfico de una prioridad cuando se llena)** (pausa) y **ECN (Explicit Congestion Notification: aviso de que hay congestión)** (aviso de congestión).
+- **SuperPOD (clúster grande de servidores DGX con diseño probado por NVIDIA)**: red de cómputo y red de almacenamiento separadas.
 
 ## GPUDirect
 
@@ -32,25 +32,25 @@ Una IA necesita mucho cálculo (GPU). Se juntan GPUs en un servidor (NVLink), se
 |---|---|---|
 | RDMA | red a GPU | `nvidia-peermem` |
 | Storage | disco a GPU | `nvidia-fs` y cuFile |
-| P2P | GPU a GPU | casi solo |
+| P2P (Peer-to-Peer: de GPU a GPU directo) | GPU a GPU | casi solo |
 
 ## Hardware
 
-- **DGX** (servidor NVIDIA, 8 GPUs). **HGX** (la placa, para Dell y HPE). **SuperPOD** (clúster de DGX).
-- **A100** (Ampere), **H100** (Hopper), **B200** (Blackwell, con FP4).
+- **DGX (línea de servidores de IA de NVIDIA, listos para usar)** (servidor NVIDIA, 8 GPUs). **HGX (placa de 8 GPUs de NVIDIA que usan otras marcas de servidores)** (la placa, para Dell y HPE). **SuperPOD** (clúster de DGX).
+- **A100** (Ampere), **H100** (Hopper), **B200** (Blackwell, con FP4 (Floating Point de 4 bits: número con decimales guardado en 4 bits)).
 - **Grace**: CPU Arm. **GH200** = Grace + H100. **GB200 NVL72** = 36 Grace + 72 GPUs, enfriado por líquido. Contenedores x86 no corren: usa aarch64.
-- **DPU BlueField** (programa con **DOCA**): red, seguridad y almacenamiento fuera de la CPU.
-- **HBM**: memoria pegada a la GPU. **BMC**: gestión remota por red fuera de banda.
-- Antes de comprar: potencia, enfriamiento y red. **PUE** cerca de 1 es mejor.
+- **DPU (Data Processing Unit: chip que se encarga de la red, la seguridad y el almacenamiento) BlueField** (programa con **DOCA (Data Center Infrastructure on a Chip Architecture: el software para programar la DPU)**): red, seguridad y almacenamiento fuera de la CPU.
+- **HBM (High Bandwidth Memory)**: memoria pegada a la GPU. **BMC (Baseboard Management Controller)**: gestión remota por red fuera de banda.
+- Antes de comprar: potencia, enfriamiento y red. **PUE (Power Usage Effectiveness: energía total del centro de datos entre la que usan los equipos)** cerca de 1 es mejor.
 
 ## Compartir la GPU
 
 | Opción | Dato |
 |---|---|
 | MIG | Hardware, hasta 7 (A100), contenedores, sin licencia |
-| vGPU | Software, máquinas virtuales, con licencia |
+| vGPU (virtual GPU: reparte una GPU entre máquinas virtuales) | Software, máquinas virtuales, con licencia |
 | Time-slicing | Turnos, sin aislamiento |
-| Passthrough | Una GPU entera para una VM |
+| Passthrough | Una GPU entera para una VM (Virtual Machine: máquina virtual) |
 
 ## Slurm vs Kubernetes
 
@@ -61,29 +61,29 @@ Slurm: trabajos por lotes (HPC), `squeue`. Kubernetes: servicios. **GPU Operator
 | Herramienta | Para qué |
 |---|---|
 | `nvidia-smi` | Un nodo, rápido |
-| NVML | API base |
+| NVML (NVIDIA Management Library: librería para consultar y gestionar GPUs) | API base |
 | DCGM, `dcgmi diag`, `dcgmi dmon` | Clúster: salud y métricas |
-| DCGM Exporter + Prometheus + Grafana | Gráficas |
+| DCGM Exporter + Prometheus (sistema que guarda métricas) + Grafana (herramienta que dibuja gráficas) | Gráficas |
 | Nsight Systems | Por qué va lento mi programa |
-| UFM, NetQ | Red |
+| UFM (Unified Fabric Manager), NetQ | Red |
 
 ## Síntoma y respuesta
 
 | Síntoma | Respuesta |
 |---|---|
-| GPU al 20%, trabajos esperan | Datos lentos: DALI, GPUDirect Storage |
-| XID 79 | GPU cayó del bus: drenar y revisar |
-| ECC sin corregir | Drenar y cambiar la GPU |
+| GPU al 20%, trabajos esperan | Datos lentos: DALI (Data Loading Library), GPUDirect Storage |
+| XID (código de error que el driver de NVIDIA escribe cuando la GPU falla) 79 | GPU cayó del bus: drenar y revisar |
+| ECC (Error-Correcting Code: corrige errores de la memoria) sin corregir | Drenar y cambiar la GPU |
 | 90 °C y baja el reloj | Thermal throttling |
 | Enlace a menos velocidad | Cable, transceptor, negociación |
 | RoCE pierde paquetes | PFC y ECN |
-| Escala mal entre nodos | InfiniBand y NCCL |
+| Escala mal entre nodos | InfiniBand y NCCL (NVIDIA Collective Communications Library: librería para que las GPUs se pasen datos entre ellas) |
 | Inferencia lenta en pico | Más réplicas (HPA), dynamic batching |
-| Driver viejo con CUDA nueva | Actualizar el driver |
+| Driver viejo con CUDA (Compute Unified Device Architecture: la plataforma de NVIDIA para programar GPUs) nueva | Actualizar el driver |
 
 ## Software
 
-- **CUDA** (base) y librerías: cuDNN, cuBLAS, **NCCL**, DALI. **TensorRT** optimiza (FP8/INT8). **Triton** sirve (dynamic batching). **NIM** es un modelo en contenedor. **NGC** es el catálogo. **NeMo** es IA generativa; **Guardrails** pone reglas.
+- **CUDA** (base) y librerías: cuDNN, cuBLAS, **NCCL**, DALI. **TensorRT** optimiza (FP8 (Floating Point de 8 bits: número con decimales guardado en 8 bits)/INT8). **Triton** sirve (dynamic batching). **NIM (NVIDIA Inference Microservices: un modelo listo para usar dentro de un contenedor)** es un modelo en contenedor. **NGC (NVIDIA GPU Cloud: catálogo de contenedores y modelos de NVIDIA)** es el catálogo. **NeMo** es IA generativa; **Guardrails** pone reglas.
 
 ## Productos por industria
 
@@ -99,7 +99,7 @@ Borde: Jetson, IGX, DRIVE. Entrenar el modelo del coche: DGX.
 - **Underfitting**: los dos mal.
 - **Entrenamiento / validación / prueba**: aprender / ajustar / nota final (una sola vez).
 - **Deriva de datos**: los datos reales cambian, así que se monitorea y se reentrena.
-- **RAG**: busca documentos con embeddings, sin reentrenar. Baja las alucinaciones.
+- **RAG (Retrieval-Augmented Generation)**: busca documentos con embeddings, sin reentrenar. Baja las alucinaciones.
 - **Fine-tuning**: sigue entrenando con tus datos. **Transfer learning**: parte de un modelo ya entrenado.
 - **Data parallelism**: copia el modelo. **Model parallelism**: reparte las capas.
 - Supervisado (con etiquetas), no supervisado (sin etiquetas), refuerzo (premios).

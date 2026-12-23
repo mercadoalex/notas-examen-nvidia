@@ -8,7 +8,7 @@ Lee esto primero. Los otros documentos son los detalles. Aquí está el hilo que
 
 La idea central cabe en una frase:
 
-> Entrenar una IA necesita muchísimo cálculo. Para dárselo hay que juntar GPUs, unirlas con redes rápidas, hacerles llegar los datos sin esperas, compartirlas entre equipos, llevar el modelo a producción y vigilar que todo siga vivo.
+> Entrenar una IA necesita muchísimo cálculo. Para dárselo hay que juntar GPUs (Graphics Processing Unit), unirlas con redes rápidas, hacerles llegar los datos sin esperas, compartirlas entre equipos, llevar el modelo a producción y vigilar que todo siga vivo.
 
 Cada concepto del examen es la respuesta a un problema de esa historia. Si entiendes el problema, la respuesta se recuerda sola.
 
@@ -28,13 +28,13 @@ Una tienda en línea quiere un **asistente de IA**. Debe responder preguntas de 
 
 ## Capítulo 1. La IA es mucho cálculo, y para eso sirve la GPU
 
-**El problema.** Una red neuronal aprende haciendo millones de multiplicaciones de matrices. Una CPU las hace de pocas en pocas. Tardaría meses.
+**El problema.** Una red neuronal aprende haciendo millones de multiplicaciones de matrices. Una CPU (Central Processing Unit: el procesador general del computador) las hace de pocas en pocas. Tardaría meses.
 
 **La solución: la GPU.** Tiene miles de núcleos pequeños que hacen muchas multiplicaciones a la vez. Los **Tensor Cores** están hechos justo para matrices.
 
-**¿Cómo se le habla a la GPU?** Con **CUDA**, la plataforma de NVIDIA para programarla. Encima de CUDA hay librerías ya listas: **cuDNN** para redes neuronales, **cuBLAS** para matrices y **NCCL** para que las GPUs se hablen entre sí.
+**¿Cómo se le habla a la GPU?** Con **CUDA (Compute Unified Device Architecture)**, la plataforma de NVIDIA para programarla. Encima de CUDA hay librerías ya listas: **cuDNN** para redes neuronales, **cuBLAS** para matrices y **NCCL (NVIDIA Collective Communications Library: librería para que las GPUs se pasen datos entre ellas)** para que las GPUs se hablen entre sí.
 
-**Un truco para ir más rápido: usar menos bits.** Un número en FP32 usa 32 bits. En FP16 usa 16. En FP8 usa 8, y en FP4 usa 4. Menos bits significa menos memoria y más velocidad, con poca pérdida de calidad.
+**Un truco para ir más rápido: usar menos bits.** Un número en FP32 (Floating Point de 32 bits: número con decimales guardado en 32 bits) usa 32 bits. En FP16 (Floating Point de 16 bits: número con decimales guardado en 16 bits) usa 16. En FP8 (Floating Point de 8 bits: número con decimales guardado en 8 bits) usa 8, y en FP4 (Floating Point de 4 bits: número con decimales guardado en 4 bits) usa 4. Menos bits significa menos memoria y más velocidad, con poca pérdida de calidad.
 
 Entrenar y inferir son dos momentos distintos:
 
@@ -52,9 +52,9 @@ Entrenar y inferir son dos momentos distintos:
 
 **El problema.** El modelo no cabe en la memoria de una GPU, y una sola GPU sería muy lenta.
 
-**La solución: varias GPUs en un servidor.** NVIDIA vende ese servidor ya armado: el **DGX**, con 8 GPUs. Otras marcas (Dell, HPE) usan la placa de 8 GPUs de NVIDIA, que se llama **HGX**.
+**La solución: varias GPUs en un servidor.** NVIDIA vende ese servidor ya armado: el **DGX (línea de servidores de IA de NVIDIA, listos para usar)**, con 8 GPUs. Otras marcas (Dell, HPE) usan la placa de 8 GPUs de NVIDIA, que se llama **HGX (placa de 8 GPUs de NVIDIA que usan otras marcas de servidores)**.
 
-**Cada GPU tiene su propia memoria rápida,** llamada **HBM**. Más HBM y más ancho de banda significa que cabe un modelo más grande y corre más rápido.
+**Cada GPU tiene su propia memoria rápida,** llamada **HBM (High Bandwidth Memory)**. Más HBM y más ancho de banda significa que cabe un modelo más grande y corre más rápido.
 
 **Hay dos formas de repartir el trabajo entre GPUs:**
 
@@ -65,7 +65,7 @@ Entrenar y inferir son dos momentos distintos:
 
 **Las GPUs deben hablar entre ellas todo el tiempo.** Después de cada paso, se ponen de acuerdo con una operación llamada all-reduce, que hace **NCCL**.
 
-¿Por qué cable? **PCIe** es el camino normal entre la CPU y los dispositivos. Para hablar entre GPUs es lento (unos 64 GB/s en PCIe Gen5). Por eso NVIDIA creó **NVLink**, que da 900 GB/s en una H100. Para que las 8 GPUs hablen todas con todas a esa velocidad hay un chip, el **NVSwitch**.
+¿Por qué cable? **PCIe (Peripheral Component Interconnect Express: el camino que une la CPU con la GPU, la red y los discos)** es el camino normal entre la CPU y los dispositivos. Para hablar entre GPUs es lento (unos 64 GB/s en PCIe Gen5). Por eso NVIDIA creó **NVLink (enlace muy rápido entre GPUs)**, que da 900 GB/s en una H100. Para que las 8 GPUs hablen todas con todas a esa velocidad hay un chip, el **NVSwitch (chip que une todas las GPUs de un servidor entre sí)**.
 
 **Pero entonces surge otro problema:** con un servidor no basta. Entrenar un modelo enorme necesita decenas o cientos de servidores.
 
@@ -75,30 +75,30 @@ Entrenar y inferir son dos momentos distintos:
 
 **El problema.** Cuando hay varios servidores, las GPUs de uno tienen que hablar con las de otro. Si esa red es lenta, las GPUs se quedan esperando. Escalar de 1 a 8 nodos y no ganar velocidad casi siempre es culpa de la red entre nodos.
 
-**La solución: RDMA.** Es una forma de que un servidor lea la memoria de otro sin pasar por la CPU de ninguno. Es más rápido y deja libre a la CPU.
+**La solución: RDMA (Remote Direct Memory Access).** Es una forma de que un servidor lea la memoria de otro sin pasar por la CPU de ninguno. Es más rápido y deja libre a la CPU.
 
 **Dos redes que usan RDMA:**
 
-| | InfiniBand | RoCE |
+| | InfiniBand (red de alto rendimiento y baja latencia para clústeres) | RoCE (RDMA over Converged Ethernet: RDMA sobre una red Ethernet) |
 |---|---|---|
 | Qué es | Red propia de alto rendimiento | RDMA sobre Ethernet |
 | Pérdida de paquetes | No pierde, de fábrica | Hay que configurar la red para que no pierda |
 | Cuándo | Entrenamiento grande | Si ya tienes Ethernet |
 
 **RoCE necesita una red sin pérdida.** Dos mecanismos lo logran:
-- **ECN** avisa que hay congestión, antes de que se llene. El emisor baja la velocidad.
-- **PFC** pausa el tráfico de una prioridad cuando el buffer se llena. Es la red de seguridad.
+- **ECN (Explicit Congestion Notification: aviso de que hay congestión)** avisa que hay congestión, antes de que se llene. El emisor baja la velocidad.
+- **PFC (Priority Flow Control: pausa el tráfico de una prioridad cuando se llena)** pausa el tráfico de una prioridad cuando el buffer se llena. Es la red de seguridad.
 
 NVIDIA también ofrece **Spectrum-X**, que es Ethernet ya afinado para IA.
 
 **Piezas de InfiniBand que debes conocer:**
 - **ConnectX**: la tarjeta de red del servidor.
 - **Quantum**: los switches.
-- **Subnet Manager** (y **UFM** para gestionar): reparte rutas. Sin él, la red no arranca.
-- **SHARP**: el switch mismo suma datos, y el all-reduce va más rápido.
+- **Subnet Manager** (y **UFM (Unified Fabric Manager: gestiona la red InfiniBand)** para gestionar): reparte rutas. Sin él, la red no arranca.
+- **SHARP (Scalable Hierarchical Aggregation and Reduction Protocol)**: el switch mismo suma datos, y el all-reduce va más rápido.
 - Velocidades: EDR 100 Gb/s, HDR 200 Gb/s, NDR 400 Gb/s.
 
-Un clúster grande y probado, con diseño de NVIDIA, se llama **DGX SuperPOD**. Tiene una red para el cómputo y **otra aparte para el almacenamiento**, para que los datos no estorben el tráfico entre GPUs.
+Un clúster grande y probado, con diseño de NVIDIA, se llama **DGX SuperPOD (clúster grande de servidores DGX con diseño probado por NVIDIA)**. Tiene una red para el cómputo y **otra aparte para el almacenamiento**, para que los datos no estorben el tráfico entre GPUs.
 
 **Pero entonces surge otro problema:** las GPUs ya se hablan rápido, pero ¿cómo les llegan los datos?
 
@@ -114,17 +114,17 @@ Un clúster grande y probado, con diseño de NVIDIA, se llama **DGX SuperPOD**. 
 |---|---|
 | GPUDirect RDMA | la tarjeta de red a la GPU (de otro servidor) |
 | GPUDirect Storage | el disco a la GPU |
-| GPUDirect P2P | una GPU a otra, en el mismo servidor |
+| GPUDirect P2P (Peer-to-Peer: de GPU a GPU directo) | una GPU a otra, en el mismo servidor |
 
 Todo eso, junto con NCCL y SHARP, forma **Magnum IO**: las tecnologías de NVIDIA para mover datos rápido.
 
 **Otras piezas que ayudan:**
-- **DALI** carga y prepara las imágenes en la GPU, no en la CPU.
+- **DALI (Data Loading Library: carga y prepara los datos en la GPU)** carga y prepara las imágenes en la GPU, no en la CPU.
 - Un **sistema de archivos paralelo** (Lustre, GPFS) deja que cientos de nodos lean el mismo dataset.
 
-**¿Y quién se ocupa de la red, la seguridad y el almacenamiento?** Si lo hace la CPU, le quita tiempo a las aplicaciones. Para eso existe la **DPU**, un chip con sus propios núcleos que se encarga de esas tareas. La de NVIDIA se llama **BlueField** y se programa con **DOCA**. Además separa la infraestructura del código del cliente, lo que ayuda a la seguridad.
+**¿Y quién se ocupa de la red, la seguridad y el almacenamiento?** Si lo hace la CPU, le quita tiempo a las aplicaciones. Para eso existe la **DPU (Data Processing Unit)**, un chip con sus propios núcleos que se encarga de esas tareas. La de NVIDIA se llama **BlueField** y se programa con **DOCA (Data Center Infrastructure on a Chip Architecture)**. Además separa la infraestructura del código del cliente, lo que ayuda a la seguridad.
 
-**Una novedad: Grace.** Es una CPU de NVIDIA basada en **Arm**. Se une a la GPU con **NVLink-C2C** y comparten memoria coherente. Así la GPU usa la memoria de la CPU casi como la suya. **GH200** es Grace más Hopper. **GB200** es Grace más 2 GPUs Blackwell, y el rack **GB200 NVL72** junta 36 Grace y 72 GPUs como una sola GPU grande.
+**Una novedad: Grace (CPU de NVIDIA basada en Arm).** Es una CPU de NVIDIA basada en **Arm**. Se une a la GPU con **NVLink-C2C** y comparten memoria coherente. Así la GPU usa la memoria de la CPU casi como la suya. **GH200** es Grace más Hopper. **GB200** es Grace más 2 GPUs Blackwell, y el rack **GB200 NVL72** junta 36 Grace y 72 GPUs como una sola GPU grande.
 
 Un detalle práctico: como Grace es Arm, los contenedores deben estar hechos para Arm (aarch64). Uno hecho para x86 no corre.
 
@@ -137,10 +137,10 @@ Un detalle práctico: como Grace es Arm, los contenedores deben estar hechos par
 **El problema.** Un DGX consume mucha energía y produce mucho calor. Un rack GB200 NVL72 necesita **enfriamiento líquido**. Antes de comprar hay que revisar la potencia por rack, el enfriamiento y la red.
 
 **Palabras útiles:**
-- **TDP**: el calor y la potencia máximos de un chip.
-- **PUE**: energía total del centro de datos dividida entre la que usan los equipos. Mientras más cerca de 1, mejor.
+- **TDP (Thermal Design Power)**: el calor y la potencia máximos de un chip.
+- **PUE (Power Usage Effectiveness)**: energía total del centro de datos dividida entre la que usan los equipos. Mientras más cerca de 1, mejor.
 
-**¿Cómo administras servidores lejanos que no responden?** Con el **BMC**, un chip de gestión con su propia conexión que funciona aunque el sistema operativo esté caído. Se conecta a una **red fuera de banda**, una red aparte, solo para administrar. Así puedes encender, apagar y ver sensores aunque la red de datos falle.
+**¿Cómo administras servidores lejanos que no responden?** Con el **BMC (Baseboard Management Controller)**, un chip de gestión con su propia conexión que funciona aunque el sistema operativo esté caído. Se conecta a una **red fuera de banda**, una red aparte, solo para administrar. Así puedes encender, apagar y ver sensores aunque la red de datos falle.
 
 **Pero entonces surge otro problema:** el clúster es caro. Muchos equipos querrán usarlo.
 
@@ -152,20 +152,20 @@ Un detalle práctico: como Grace es Arm, los contenedores deben estar hechos par
 
 | Opción | Cómo | Aislamiento |
 |---|---|---|
-| **MIG** | La GPU se parte por hardware, hasta en 7 partes (A100) | Muy alto |
-| **vGPU** | Software en el hipervisor reparte la GPU entre máquinas virtuales. Pide licencia. | Alto |
+| **MIG (Multi-Instance GPU: parte una GPU en instancias aisladas)** | La GPU se parte por hardware, hasta en 7 partes (A100) | Muy alto |
+| **vGPU (virtual GPU: reparte una GPU entre máquinas virtuales)** | Software en el hipervisor reparte la GPU entre máquinas virtuales. Pide licencia. | Alto |
 | **Time-slicing** | Turnos de uso | Bajo |
-| **Passthrough** | Una GPU entera para una sola VM | Total, sin compartir |
+| **Passthrough** | Una GPU entera para una sola VM (Virtual Machine: máquina virtual) | Total, sin compartir |
 
 Regla fácil: **MIG es hardware y contenedores. vGPU es software y máquinas virtuales.**
 
-**Segundo, ¿cómo se empaqueta el software?** En **contenedores**: un paquete con la aplicación y sus dependencias. **NGC** es el catálogo de NVIDIA con contenedores y modelos listos. El **Container Toolkit** permite que un contenedor use las GPUs del servidor.
+**Segundo, ¿cómo se empaqueta el software?** En **contenedores**: un paquete con la aplicación y sus dependencias. **NGC (NVIDIA GPU Cloud: catálogo de contenedores y modelos de NVIDIA)** es el catálogo de NVIDIA con contenedores y modelos listos. El **Container Toolkit** permite que un contenedor use las GPUs del servidor.
 
 **Tercero, ¿quién decide qué trabajo corre dónde?** Un **planificador**. Hay dos grandes:
 
-| | Slurm | Kubernetes |
+| | Slurm (planificador que reparte trabajos por lotes en un clúster) | Kubernetes (sistema que organiza y reparte contenedores en muchos servidores) |
 |---|---|---|
-| Para | Trabajos por lotes de HPC | Servicios y contenedores |
+| Para | Trabajos por lotes de HPC (High Performance Computing: cómputo de alto rendimiento) | Servicios y contenedores |
 | Ejemplo | Entrenar un modelo grande en un clúster dedicado | Servir un modelo que escala |
 
 Pueden usarse juntos. Para el examen, Slurm y Kubernetes salieron en una sola pregunta.
@@ -215,7 +215,7 @@ La solución es **regularizar**: dropout, parar a tiempo (early stopping), más 
 |---|---|
 | Transfer learning | Parte de un modelo ya entrenado |
 | Fine-tuning (ajuste fino) | Sigue entrenando ese modelo con tus datos |
-| RAG | No reentrena. Busca documentos en el momento y se los da al modelo. Usa **embeddings** y una base vectorial. |
+| RAG (Retrieval-Augmented Generation: buscar documentos y luego responder con ellos) | No reentrena. Busca documentos en el momento y se los da al modelo. Usa **embeddings** y una base vectorial. |
 
 Para nuestra tienda, RAG es ideal: los productos cambian cada día y el asistente debe usar datos al día. RAG también reduce las **alucinaciones** (respuestas inventadas).
 
@@ -231,9 +231,9 @@ Para nuestra tienda, RAG es ideal: los productos cambian cada día y el asistent
 
 | Paso | Qué hace | Herramienta |
 |---|---|---|
-| 1. Optimizar | Hace el modelo más rápido y chico | **TensorRT**, con FP8 o INT8 |
-| 2. Servir | Recibe peticiones y las reparte | **Triton Inference Server** o **NIM** |
-| 3. Desplegar y escalar | Crea réplicas cuando hay más usuarios | Deployment y **HPA** |
+| 1. Optimizar | Hace el modelo más rápido y chico | **TensorRT (herramienta que optimiza modelos para que corran más rápido en la GPU)**, con FP8 o INT8 (Integer de 8 bits: número entero guardado en 8 bits) |
+| 2. Servir | Recibe peticiones y las reparte | **Triton (Triton Inference Server: servidor que sirve modelos en producción) Inference Server** o **NIM (NVIDIA Inference Microservices: un modelo listo para usar dentro de un contenedor)** |
+| 3. Desplegar y escalar | Crea réplicas cuando hay más usuarios | Deployment y **HPA (Horizontal Pod Autoscaler: crea más réplicas cuando sube la carga)** |
 | 4. Abrir la puerta | Recibe a los usuarios | Service, Ingress y balanceador |
 
 **Triton** sirve varios modelos de distintos formatos. Con **dynamic batching** junta peticiones pequeñas en un lote y sube el rendimiento sin pasar el límite de latencia. **NIM** es un modelo ya optimizado dentro de un contenedor.
@@ -272,7 +272,7 @@ Hay **dos cosas que vigilar**:
 
 | Lado | Qué vigilas | Herramientas |
 |---|---|---|
-| El sistema | GPU, red, memoria, errores, latencia | nvidia-smi, DCGM, Prometheus, Grafana, Nsight |
+| El sistema | GPU, red, memoria, errores, latencia | nvidia-smi, DCGM (Data Center GPU Manager), Prometheus (sistema que guarda métricas), Grafana (herramienta que dibuja gráficas), Nsight |
 | El modelo | Si sus respuestas siguen siendo buenas (deriva de datos) | Pruebas con datos nuevos |
 
 **Herramientas del sistema, de la más chica a la más grande:**
@@ -280,7 +280,7 @@ Hay **dos cosas que vigilar**:
 | Herramienta | Qué hace |
 |---|---|
 | `nvidia-smi` | Estado rápido de la GPU en un servidor |
-| **NVML** | La librería de gestión en la que se apoyan las otras |
+| **NVML (NVIDIA Management Library: librería para consultar y gestionar GPUs)** | La librería de gestión en la que se apoyan las otras |
 | **DCGM** | Salud y métricas de todo el clúster |
 | **DCGM Exporter** | Publica las métricas para Prometheus |
 | **Prometheus y Grafana** | Guardan y dibujan las gráficas |
@@ -292,8 +292,8 @@ Hay **dos cosas que vigilar**:
 | Síntoma | Causa probable | Qué haces |
 |---|---|---|
 | GPU al 20% | Los datos llegan lento | Almacenamiento rápido, DALI, GPUDirect Storage |
-| Error **XID 79** | La GPU se cayó del bus | Drenas el nodo y revisas el hardware |
-| Errores **ECC** sin corregir | Falla de memoria | Drenas el nodo y cambias la GPU |
+| Error **XID (código de error que el driver de NVIDIA escribe cuando la GPU falla) 79** | La GPU se cayó del bus | Drenas el nodo y revisas el hardware |
+| Errores **ECC (Error-Correcting Code: corrige errores de la memoria)** sin corregir | Falla de memoria | Drenas el nodo y cambias la GPU |
 | GPU a 90 °C baja el reloj | **Thermal throttling** | Revisas el enfriamiento |
 | Pod en Pending | El device plugin no anuncia la GPU | Revisas sus logs y el driver |
 | Enlace a menor velocidad | Cable, transceptor o negociación | Revisas lo físico |

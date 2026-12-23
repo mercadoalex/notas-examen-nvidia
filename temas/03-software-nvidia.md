@@ -4,7 +4,7 @@
 [Inicio](../README.md) · [Historia](00-la-historia-completa.md) · [Resumen](07-resumen-una-pagina.md) · [Infraestructura](01-infraestructura.md) · [Redes y datos](02-redes-y-datos.md) · **Software** · [Operaciones](04-operaciones-y-monitoreo.md) · [IA](05-fundamentos-de-ia.md) · [Siglas](06-siglas.md) · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
 <!-- /nav -->
 
-> **En la historia:** capítulos 1, 6 y 8 de `00-la-historia-completa.md`. CUDA es la forma de hablarle a la GPU. Después se comparte la GPU entre usuarios (MIG, vGPU) y, cuando el modelo está entrenado, se lleva a producción con TensorRT, Triton y NIM. Aquí está el catálogo de herramientas y de productos por industria.
+> **En la historia:** capítulos 1, 6 y 8 de `00-la-historia-completa.md`. CUDA (Compute Unified Device Architecture: la plataforma de NVIDIA para programar GPUs) es la forma de hablarle a la GPU (Graphics Processing Unit). Después se comparte la GPU entre usuarios (MIG (Multi-Instance GPU), vGPU (virtual GPU: reparte una GPU entre máquinas virtuales)) y, cuando el modelo está entrenado, se lleva a producción con TensorRT (herramienta que optimiza modelos para que corran más rápido en la GPU), Triton (Triton Inference Server: servidor que sirve modelos en producción) y NIM (NVIDIA Inference Microservices). Aquí está el catálogo de herramientas y de productos por industria.
 
 ## CUDA
 
@@ -14,10 +14,10 @@ Plataforma para programar GPUs. Trae librerías.
 |---|---|
 | cuDNN | Redes neuronales |
 | cuBLAS | Matrices |
-| NCCL | Comunicación entre GPUs (all-reduce) |
+| NCCL (NVIDIA Collective Communications Library: librería para que las GPUs se pasen datos entre ellas) | Comunicación entre GPUs (all-reduce) |
 | TensorRT | Inferencia rápida |
 | cuDF, cuML (RAPIDS) | Datos y aprendizaje automático en GPU |
-| DALI | Carga y preparación de datos |
+| DALI (Data Loading Library: carga y prepara los datos en la GPU) | Carga y preparación de datos |
 | cuFile | API de GPUDirect Storage |
 
 El driver y la versión de CUDA deben combinar.
@@ -36,7 +36,7 @@ Cadena: usuario → Triton → modelo (TensorRT, PyTorch, ONNX) → CUDA → GPU
 
 ## TensorRT
 
-Optimiza un modelo para inferencia (FP8 / INT8). No es para entrenar.
+Optimiza un modelo para inferencia (FP8 (Floating Point de 8 bits: número con decimales guardado en 8 bits) / INT8 (Integer de 8 bits: número entero guardado en 8 bits)). No es para entrenar.
 
 ## FP8 / INT8
 
@@ -81,7 +81,7 @@ Framework de sistemas de recomendación en GPU. Tablas de embeddings muy grandes
 
 | Tecnología | Cómo | Aislamiento |
 |---|---|---|
-| vGPU | Software en el hipervisor. Reparte una GPU entre VMs. Requiere licencia. | Alto |
+| vGPU | Software en el hipervisor. Reparte una GPU entre VMs (Virtual Machine). Requiere licencia. | Alto |
 | MIG | Hardware. Parte la GPU en hasta 7 instancias. | Muy alto |
 | Time-slicing | Turnos | Bajo |
 | Passthrough | Una GPU entera a una VM | Total |
