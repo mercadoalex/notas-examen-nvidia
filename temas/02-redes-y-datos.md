@@ -1,5 +1,11 @@
 # Redes y movimiento de datos
 
+<!-- nav -->
+[Inicio](../README.md) · [Historia](00-la-historia-completa.md) · [Resumen](07-resumen-una-pagina.md) · [Infraestructura](01-infraestructura.md) · **Redes y datos** · [Software](03-software-nvidia.md) · [Operaciones](04-operaciones-y-monitoreo.md) · [IA](05-fundamentos-de-ia.md) · [Siglas](06-siglas.md) · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
+> **En la historia:** capítulos 3 y 4 de `00-la-historia-completa.md`. Un servidor no alcanza, así que se hace un clúster y entonces importa la red (RDMA, InfiniBand, RoCE). Después el problema cambia: las GPUs deben recibir datos sin esperar (GPUDirect, Magnum IO), y la DPU libera a la CPU. Aquí están los detalles.
+
 ## RDMA
 
 Un equipo lee o escribe la memoria de otro sin usar la CPU de ninguno. Baja la latencia y libera la CPU.
@@ -87,3 +93,25 @@ Conjunto de tecnologías para mover datos rápido: GPUDirect RDMA, GPUDirect Sto
 | GPUs esperando datos del disco | GPUDirect Storage |
 | Enlace a menor velocidad | Cable, transceptor, negociación del puerto |
 | Entrenamiento no escala entre nodos | Revisar InfiniBand y NCCL |
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA InfiniBand](https://www.nvidia.com/en-us/networking/products/infiniband/)
+- [NVIDIA Spectrum-X](https://www.nvidia.com/en-us/networking/spectrumx/)
+- [GPUDirect RDMA: documentación](https://docs.nvidia.com/cuda/gpudirect-rdma/index.html)
+- [GPUDirect Storage: documentación](https://docs.nvidia.com/gpudirect-storage/)
+- [NVIDIA Magnum IO](https://www.nvidia.com/en-us/data-center/magnum-io/)
+- [NVIDIA BlueField (DPU)](https://www.nvidia.com/en-us/networking/products/data-processing-unit/)
+- [NVIDIA DOCA SDK](https://docs.nvidia.com/doca/sdk/index.html)
+- [NCCL: guía de usuario](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Anterior:** [Infraestructura](01-infraestructura.md) · **Siguiente:** [Software](03-software-nvidia.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->

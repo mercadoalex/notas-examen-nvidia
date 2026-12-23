@@ -1,5 +1,11 @@
 # Infraestructura
 
+<!-- nav -->
+[Inicio](../README.md) · [Historia](00-la-historia-completa.md) · [Resumen](07-resumen-una-pagina.md) · **Infraestructura** · [Redes y datos](02-redes-y-datos.md) · [Software](03-software-nvidia.md) · [Operaciones](04-operaciones-y-monitoreo.md) · [IA](05-fundamentos-de-ia.md) · [Siglas](06-siglas.md) · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
+> **En la historia:** capítulos 2, 4 y 5 de `00-la-historia-completa.md`. Una GPU no alcanza, así que se juntan varias en un servidor (DGX, HGX) y se unen con NVLink. Después llega Grace, que une la CPU con la GPU. Al final está el mundo físico: energía, calor y administración remota. Aquí están los detalles de cada pieza.
+
 ## GPUs por generación
 
 | Arquitectura | GPU | Dato |
@@ -63,3 +69,25 @@ SuperPOD: unidades de 32 DGX (256 GPUs). Red de cómputo (InfiniBand) y red de a
 | Robots y borde | Jetson, IGX |
 
 Se entrena en DGX y se corre en DRIVE.
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA DGX SuperPOD: documentación](https://docs.nvidia.com/dgx-superpod/)
+- [NVIDIA DGX: documentación](https://docs.nvidia.com/dgx/)
+- [NVLink y NVSwitch](https://www.nvidia.com/en-us/data-center/nvlink/)
+- [CPU NVIDIA Grace](https://www.nvidia.com/en-us/data-center/grace-cpu/)
+- [GB200 NVL72](https://www.nvidia.com/en-us/data-center/gb200-nvl72/)
+- [PCI-SIG: especificación PCIe](https://pcisig.com/) (sin verificar)
+- [NVIDIA Jetson](https://developer.nvidia.com/embedded/jetson-modules)
+- [NVIDIA DRIVE](https://www.nvidia.com/en-us/self-driving-cars/)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Anterior:** [Resumen](07-resumen-una-pagina.md) · **Siguiente:** [Redes y datos](02-redes-y-datos.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->

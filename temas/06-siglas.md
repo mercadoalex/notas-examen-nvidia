@@ -1,5 +1,11 @@
 # Siglas para memorizar
 
+<!-- nav -->
+[Inicio](../README.md) · [Historia](00-la-historia-completa.md) · [Resumen](07-resumen-una-pagina.md) · [Infraestructura](01-infraestructura.md) · [Redes y datos](02-redes-y-datos.md) · [Software](03-software-nvidia.md) · [Operaciones](04-operaciones-y-monitoreo.md) · [IA](05-fundamentos-de-ia.md) · **Siglas** · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
+> **En la historia:** todas las siglas aparecen en `00-la-historia-completa.md`, cada una en el capítulo donde resuelve un problema. Esta tabla es solo para repasar el significado de cada una. Si no recuerdas una, busca el problema que resuelve y la sigla vuelve.
+
 ## Hardware y redes
 
 | Sigla | Significa | Qué es |
@@ -82,3 +88,18 @@
 | LLM | Large Language Model | Modelo de lenguaje grande |
 | RAG | Retrieval-Augmented Generation | Busca documentos y luego responde |
 | GPT | Generative Pre-trained Transformer | Tipo de LLM |
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA Docs Hub](https://docs.nvidia.com/)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Anterior:** [IA](05-fundamentos-de-ia.md) · **Siguiente:** [Preguntas: infraestructura](../preguntas/01-infraestructura.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->

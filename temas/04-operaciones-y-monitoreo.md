@@ -1,5 +1,11 @@
 # Operaciones y monitoreo
 
+<!-- nav -->
+[Inicio](../README.md) · [Historia](00-la-historia-completa.md) · [Resumen](07-resumen-una-pagina.md) · [Infraestructura](01-infraestructura.md) · [Redes y datos](02-redes-y-datos.md) · [Software](03-software-nvidia.md) · **Operaciones** · [IA](05-fundamentos-de-ia.md) · [Siglas](06-siglas.md) · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
+> **En la historia:** capítulos 6 y 9 de `00-la-historia-completa.md`. Cuando el clúster ya existe, hay que organizar quién usa qué (Slurm, Kubernetes, GPU Operator) y mantenerlo sano (DCGM, Prometheus, errores XID). Esta es el área más chica del examen (22%), pero casi todo son casos de "¿qué haces cuando algo falla?".
+
 ## Herramientas
 
 | Herramienta | Qué mira | Nivel |
@@ -91,3 +97,34 @@ Pueden usarse juntos. Salió solo una pregunta.
 - Inferencia: réplicas.
 - Thermal throttling: la GPU baja el reloj por calor.
 - ECC no corregible: drenar el nodo y revisar o reemplazar la GPU.
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA DCGM: documentación](https://docs.nvidia.com/datacenter/dcgm/latest/index.html)
+- [NVIDIA GPU Operator: documentación](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html)
+- [NVIDIA MIG: guía de usuario](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/index.html)
+- [Kubernetes: documentación](https://kubernetes.io/docs/home/)
+- [Slurm Workload Manager: visión general](https://slurm.schedmd.com/overview.html)
+- [NVML: librería de gestión](https://developer.nvidia.com/management-library-nvml)
+- [nvidia-smi](https://developer.nvidia.com/system-management-interface)
+- [DCGM Exporter (GitHub)](https://github.com/NVIDIA/dcgm-exporter)
+- [Errores XID de NVIDIA](https://docs.nvidia.com/deploy/xid-errors/index.html)
+- [Nsight Systems](https://developer.nvidia.com/nsight-systems)
+- [Kubernetes: device plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)
+- [Kubernetes: taints y tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)
+- [Kubernetes: ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/)
+- [Kubernetes: HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
+- [Kueue](https://kueue.sigs.k8s.io/)
+- [Prometheus: introducción](https://prometheus.io/docs/introduction/overview/)
+- [Grafana: documentación](https://grafana.com/docs/)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Anterior:** [Software](03-software-nvidia.md) · **Siguiente:** [IA](05-fundamentos-de-ia.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->

@@ -1,5 +1,9 @@
 # Operaciones (32 preguntas)
 
+<!-- nav -->
+[Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · [Preguntas: infraestructura](01-infraestructura.md) · [Preguntas: IA](02-conocimientos-de-ia.md) · **Preguntas: operaciones** · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
 Preguntas originales de práctica. Respuesta y razón debajo de cada una.
 
 ### OPS-01
@@ -323,3 +327,21 @@ Un contenedor con una versión nueva de CUDA falla en un nodo con un driver muy 
 - D) Actualizar el driver del nodo a una versión compatible con esa CUDA
 
 **Respuesta: D.** El driver debe ser igual o más nuevo que lo que pide la versión de CUDA.
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA DCGM: documentación](https://docs.nvidia.com/datacenter/dcgm/latest/index.html)
+- [NVIDIA GPU Operator: documentación](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html)
+- [Kubernetes: documentación](https://kubernetes.io/docs/home/)
+- [Slurm Workload Manager: visión general](https://slurm.schedmd.com/overview.html)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Anterior:** [Preguntas: IA](02-conocimientos-de-ia.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->

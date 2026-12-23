@@ -6,21 +6,22 @@ Notas de estudio en español. Creadas con Kiro Crew.
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| `temas/00-la-historia-completa.md` | **Empieza aquí.** El hilo que une todos los temas, en forma de historia |
-| `temas/01-infraestructura.md` | GPUs, NVLink, PCIe, Grace, DGX, SuperPOD, energía |
-| `temas/02-redes-y-datos.md` | InfiniBand, RoCE, PFC/ECN, RDMA, GPUDirect, DPU, Magnum IO |
-| `temas/03-software-nvidia.md` | CUDA, Triton, TensorRT, NGC, productos por industria |
-| `temas/04-operaciones-y-monitoreo.md` | DCGM, NVML, Nsight, Kubernetes, Slurm, MIG, vGPU |
-| `temas/05-fundamentos-de-ia.md` | Overfitting, datos, ciclo de vida, borde vs nube |
-| `temas/06-siglas.md` | Cuadro de siglas para memorizar |
-| `preguntas/01-infraestructura.md` | 40 preguntas (INF-01 a INF-40) |
-| `preguntas/02-conocimientos-de-ia.md` | 39 preguntas (IA-01 a IA-39) |
-| `preguntas/03-operaciones.md` | 32 preguntas (OPS-01 a OPS-32) |
+| [`temas/07-resumen-una-pagina.md`](temas/07-resumen-una-pagina.md) | Resumen de una página para el repaso final |
+| [`temas/00-la-historia-completa.md`](temas/00-la-historia-completa.md) | **Empieza aquí.** El hilo que une todos los temas, en forma de historia |
+| [`temas/01-infraestructura.md`](temas/01-infraestructura.md) | GPUs, NVLink, PCIe, Grace, DGX, SuperPOD, energía |
+| [`temas/02-redes-y-datos.md`](temas/02-redes-y-datos.md) | InfiniBand, RoCE, PFC/ECN, RDMA, GPUDirect, DPU, Magnum IO |
+| [`temas/03-software-nvidia.md`](temas/03-software-nvidia.md) | CUDA, Triton, TensorRT, NGC, productos por industria |
+| [`temas/04-operaciones-y-monitoreo.md`](temas/04-operaciones-y-monitoreo.md) | DCGM, NVML, Nsight, Kubernetes, Slurm, MIG, vGPU |
+| [`temas/05-fundamentos-de-ia.md`](temas/05-fundamentos-de-ia.md) | Overfitting, datos, ciclo de vida, borde vs nube |
+| [`temas/06-siglas.md`](temas/06-siglas.md) | Cuadro de siglas para memorizar |
+| [`preguntas/01-infraestructura.md`](preguntas/01-infraestructura.md) | 40 preguntas (INF-01 a INF-40) |
+| [`preguntas/02-conocimientos-de-ia.md`](preguntas/02-conocimientos-de-ia.md) | 39 preguntas (IA-01 a IA-39) |
+| [`preguntas/03-operaciones.md`](preguntas/03-operaciones.md) | 32 preguntas (OPS-01 a OPS-32) |
 
 Progreso: 111 preguntas (40 infraestructura, 39 conocimientos de IA, 32 operaciones).
 
 Simulacro con tiempo: abre `simulacro/simulacro.html` en el navegador. Lo genera `simulacro/generar_simulacro.py` a partir de los archivos de `preguntas/`.
-| `infografias/` | Infografías (guardar aquí las imágenes para Medium) |
+| [`infografias/`](infografias/) | Infografías (guardar aquí las imágenes para Medium) |
 
 ## Áreas del examen (aproximado, confirmar en la página oficial)
 
@@ -61,3 +62,16 @@ Anotados por quien lo presentó el 2026-12-16.
 | DPU (para qué sirve) | Repasar |
 | Permisos de lectura y escritura en entrenamiento | Repasar |
 | Slurm vs Kubernetes | Una sola pregunta |
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA Docs Hub](https://docs.nvidia.com/)
+- [Kubernetes: documentación](https://kubernetes.io/docs/home/)
+- [Slurm Workload Manager: visión general](https://slurm.schedmd.com/overview.html)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+<!-- /fuentes -->

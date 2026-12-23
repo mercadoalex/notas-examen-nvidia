@@ -1,5 +1,9 @@
 # Conocimientos de IA (39 preguntas)
 
+<!-- nav -->
+[Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · [Preguntas: infraestructura](01-infraestructura.md) · **Preguntas: IA** · [Preguntas: operaciones](03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
 Preguntas originales de práctica. IA-01 a IA-20 vienen del primer borrador. IA-21 a IA-39 son nuevas.
 
 ### IA-01
@@ -403,3 +407,18 @@ Un modelo de contratación trata peor a un grupo de personas, porque sus datos d
 - D) Auditar y balancear los datos, y evaluar el modelo por grupo
 
 **Respuesta: D.** El sesgo viene de los datos. En IA responsable se revisan los datos y se mide el resultado por grupo.
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA Docs Hub](https://docs.nvidia.com/)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Anterior:** [Preguntas: infraestructura](01-infraestructura.md) · **Siguiente:** [Preguntas: operaciones](03-operaciones.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->

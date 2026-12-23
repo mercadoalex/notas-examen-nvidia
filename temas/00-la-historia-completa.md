@@ -1,5 +1,9 @@
 # La historia completa: de una idea a una IA funcionando
 
+<!-- nav -->
+[Inicio](../README.md) · **Historia** · [Resumen](07-resumen-una-pagina.md) · [Infraestructura](01-infraestructura.md) · [Redes y datos](02-redes-y-datos.md) · [Software](03-software-nvidia.md) · [Operaciones](04-operaciones-y-monitoreo.md) · [IA](05-fundamentos-de-ia.md) · [Siglas](06-siglas.md) · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
 Lee esto primero. Los otros documentos son los detalles. Aquí está el hilo que los une.
 
 La idea central cabe en una frase:
@@ -323,3 +327,21 @@ Hazte tres preguntas, en este orden:
 | En vigilar | DCGM, Prometheus, Grafana, Nsight |
 
 Si recuerdas este hilo, no necesitas memorizar cada pieza por separado: sabes por qué existe y dónde cae.
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA Docs Hub](https://docs.nvidia.com/)
+- [Kubernetes: documentación](https://kubernetes.io/docs/home/)
+- [Slurm Workload Manager: visión general](https://slurm.schedmd.com/overview.html)
+- [NVIDIA DCGM: documentación](https://docs.nvidia.com/datacenter/dcgm/latest/index.html)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Siguiente:** [Resumen](07-resumen-una-pagina.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->

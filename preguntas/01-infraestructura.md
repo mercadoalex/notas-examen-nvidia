@@ -1,5 +1,9 @@
 # Infraestructura (40 preguntas)
 
+<!-- nav -->
+[Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · **Preguntas: infraestructura** · [Preguntas: IA](02-conocimientos-de-ia.md) · [Preguntas: operaciones](03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
 Preguntas originales de práctica. Respuesta y razón debajo de cada una.
 
 ### INF-01
@@ -410,3 +414,18 @@ Cientos de nodos de entrenamiento deben leer el mismo dataset a la vez con alto 
 - D) Un disco duro
 
 **Respuesta: A.** HBM (High Bandwidth Memory) se apila junto al chip de la GPU. Mientras más HBM y ancho de banda, más grande el modelo que cabe y más rápido corre.
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA Docs Hub](https://docs.nvidia.com/)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Anterior:** [Siglas](../temas/06-siglas.md) · **Siguiente:** [Preguntas: IA](02-conocimientos-de-ia.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->

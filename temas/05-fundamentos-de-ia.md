@@ -1,5 +1,11 @@
 # Fundamentos de IA
 
+<!-- nav -->
+[Inicio](../README.md) · [Historia](00-la-historia-completa.md) · [Resumen](07-resumen-una-pagina.md) · [Infraestructura](01-infraestructura.md) · [Redes y datos](02-redes-y-datos.md) · [Software](03-software-nvidia.md) · [Operaciones](04-operaciones-y-monitoreo.md) · **IA** · [Siglas](06-siglas.md) · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
+> **En la historia:** capítulos 1, 7 y 8 de `00-la-historia-completa.md`. Para qué se necesita todo el hardware: para que un modelo aprenda (entrenar) y luego trabaje (inferir). Aquí está lo que ocurre dentro del modelo: aprender sin memorizar, dividir los datos, ajustar un modelo ya entrenado y decidir si corre en la nube o en el borde.
+
 ## Entrenar vs inferir
 
 | | Entrenamiento | Inferencia |
@@ -66,3 +72,21 @@ Deriva de datos (data drift): los datos reales cambian y el modelo pierde calida
 | Costo | Menos datos enviados |
 
 Patrón común: se entrena en la nube y se infiere en el borde.
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [NVIDIA: qué es RAG](https://blogs.nvidia.com/blog/what-is-retrieval-augmented-generation/)
+- [Google: overfitting (curso de ML)](https://developers.google.com/machine-learning/crash-course/overfitting/overfitting)
+- [NVIDIA NeMo Guardrails (GitHub)](https://github.com/NVIDIA/NeMo-Guardrails)
+- [NVIDIA: entrenamiento vs inferencia](https://blogs.nvidia.com/blog/difference-deep-learning-training-inference-ai/)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Anterior:** [Operaciones](04-operaciones-y-monitoreo.md) · **Siguiente:** [Siglas](06-siglas.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->

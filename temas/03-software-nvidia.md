@@ -1,5 +1,11 @@
 # Software de NVIDIA
 
+<!-- nav -->
+[Inicio](../README.md) · [Historia](00-la-historia-completa.md) · [Resumen](07-resumen-una-pagina.md) · [Infraestructura](01-infraestructura.md) · [Redes y datos](02-redes-y-datos.md) · **Software** · [Operaciones](04-operaciones-y-monitoreo.md) · [IA](05-fundamentos-de-ia.md) · [Siglas](06-siglas.md) · [Preguntas: infraestructura](../preguntas/01-infraestructura.md) · [Preguntas: IA](../preguntas/02-conocimientos-de-ia.md) · [Preguntas: operaciones](../preguntas/03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
+<!-- /nav -->
+
+> **En la historia:** capítulos 1, 6 y 8 de `00-la-historia-completa.md`. CUDA es la forma de hablarle a la GPU. Después se comparte la GPU entre usuarios (MIG, vGPU) y, cuando el modelo está entrenado, se lleva a producción con TensorRT, Triton y NIM. Aquí está el catálogo de herramientas y de productos por industria.
+
 ## CUDA
 
 Plataforma para programar GPUs. Trae librerías.
@@ -82,3 +88,31 @@ Framework de sistemas de recomendación en GPU. Tablas de embeddings muy grandes
 
 Productos vGPU: vCS (cómputo e IA), vWS (estación gráfica), vPC (escritorios), vApps.
 Hipervisores: VMware vSphere, KVM, Citrix, Nutanix.
+
+<!-- fuentes -->
+---
+
+## Fuentes
+
+- [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
+- [CUDA: documentación](https://docs.nvidia.com/cuda/)
+- [Triton Inference Server: guía de usuario](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html)
+- [TensorRT: documentación](https://docs.nvidia.com/deeplearning/tensorrt/latest/index.html)
+- [NVIDIA NIM](https://developer.nvidia.com/nim)
+- [NVIDIA NeMo](https://docs.nvidia.com/nemo-framework/user-guide/latest/overview.html)
+- [Catálogo NGC](https://catalog.ngc.nvidia.com/)
+- [NVIDIA Merlin](https://developer.nvidia.com/merlin)
+- [NVIDIA Clara](https://www.nvidia.com/en-us/clara/)
+- [NVIDIA Riva](https://developer.nvidia.com/riva)
+- [NVIDIA Metropolis](https://developer.nvidia.com/metropolis)
+- [NVIDIA MIG: guía de usuario](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/index.html)
+- [NVIDIA vGPU: documentación](https://docs.nvidia.com/vgpu/)
+- [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html)
+- [Docker: qué es un contenedor](https://www.docker.com/resources/what-container/)
+
+*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+
+**Anterior:** [Redes y datos](02-redes-y-datos.md) · **Siguiente:** [Operaciones](04-operaciones-y-monitoreo.md)
+
+[Volver al inicio](../README.md)
+<!-- /fuentes -->
