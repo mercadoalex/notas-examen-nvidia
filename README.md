@@ -6,6 +6,7 @@ Notas de estudio en español. Creadas con Kiro Crew.
 
 | Carpeta o archivo | Contenido |
 |---|---|
+| `temas/00-la-historia-completa.md` | **Empieza aquí.** El hilo que une todos los temas, en forma de historia |
 | `temas/01-infraestructura.md` | GPUs, NVLink, PCIe, Grace, DGX, SuperPOD, energía |
 | `temas/02-redes-y-datos.md` | InfiniBand, RoCE, PFC/ECN, RDMA, GPUDirect, DPU, Magnum IO |
 | `temas/03-software-nvidia.md` | CUDA, Triton, TensorRT, NGC, productos por industria |
