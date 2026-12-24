@@ -89,6 +89,47 @@ Mensajes de error del driver, con número. Se ven en `dmesg` y en DCGM.
 | 48 | Error de memoria sin arreglo (ECC) |
 | 79 | La GPU se cayó del bus. Drenar el nodo y revisar hardware. |
 
+## Errores ECC
+
+**ECC** (Error-Correcting Code: código de corrección de errores) es un sistema que **detecta y arregla errores en la memoria** de la GPU.
+
+**Por qué hay errores:** la memoria guarda bits (unos y ceros). A veces un bit cambia solo, por radiación del espacio (rayos cósmicos), por calor o por el desgaste del chip. En un centro de datos con miles de GPUs pasa más de lo que parece, y un bit cambiado puede arruinar un entrenamiento de semanas sin que nadie lo note.
+
+**Cómo funciona:** la memoria guarda bits extra de control junto a los datos. Al leer, compara los datos con esos bits y descubre si algo cambió. Es como anotar junto a un número de teléfono la suma de sus cifras: si una cifra cambia, la suma ya no cuadra.
+
+| Caso | Qué pasa | Nombre |
+|---|---|---|
+| Cambia 1 bit | ECC lo detecta y lo arregla solo. El trabajo sigue. | Error **corregible** (SBE, single-bit error) |
+| Cambian 2 bits | ECC lo detecta, pero no puede arreglarlo. El proceso que usaba esa memoria se detiene. | Error **no corregible** (DBE, double-bit error) |
+
+**Qué haces:**
+
+| Error | Gravedad | Acción |
+|---|---|---|
+| Corregible, de vez en cuando | Normal | Solo vigilar |
+| Corregible, muchos y cada vez más | Aviso | La memoria se degrada. Planear revisar la GPU. |
+| **No corregible** | **Grave** | **Drenar el nodo**, mover los trabajos, reiniciar la GPU y, si se repite, reemplazarla |
+
+Desde la A100, la GPU puede apagar la fila de memoria dañada y usar una de repuesto (**row remapping**). Para aplicarlo hay que reiniciar la GPU.
+
+**Dónde se ve:**
+
+| Herramienta | Cómo |
+|---|---|
+| `nvidia-smi -q -d ECC` | Contadores de errores corregibles y no corregibles |
+| DCGM | Vigila los contadores en todo el clúster y alerta |
+| `dmesg` | Los errores no corregibles aparecen como XID 48 |
+
+**Para el examen:** corregible se arregla solo y se vigila. No corregible es falla de hardware: **drenar el nodo y revisar o cambiar la GPU.**
+
+**Regla para todos los errores de hardware:**
+
+| Error | Qué haces |
+|---|---|
+| ECC no corregible (XID 48) | Drenar el nodo, revisar o cambiar la GPU |
+| XID 79 (la GPU se cayó del bus) | Drenar el nodo, revisar el hardware |
+| 90 °C y la GPU baja el reloj (thermal throttling) | Revisar el enfriamiento |
+
 ## MIG
 
 Hasta 7 partes en A100 y H100 (la A100 tiene 7 bloques de cálculo). Se activa por GPU y luego se crean instancias (`nvidia-smi mig -cgi 1g.5gb -C`). Por Kubernetes: MIG (Multi-Instance GPU: parte una GPU en instancias aisladas) Manager del GPU Operator.

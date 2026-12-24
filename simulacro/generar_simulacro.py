@@ -26,7 +26,7 @@ def parse(path, area):
                 qs.append(cur)
             cur = {"id": m.group(1), "area": area, "q": [], "opts": {}, "ans": None, "why": []}
             continue
-        if line.startswith("## ") and cur:
+        if (line.startswith("## ") or line.startswith("<!--")) and cur:
             qs.append(cur)
             cur = None
             continue

@@ -1,4 +1,4 @@
-# Infraestructura (40 preguntas)
+# Infraestructura (59 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · **Preguntas: infraestructura** · [Preguntas: IA](02-conocimientos-de-ia.md) · [Preguntas: operaciones](03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
@@ -414,6 +414,200 @@ Cientos de nodos de entrenamiento deben leer el mismo dataset a la vez con alto 
 - D) Un disco duro
 
 **Respuesta: A.** HBM (High Bandwidth Memory) se apila junto al chip de la GPU. Mientras más HBM y ancho de banda, más grande el modelo que cabe y más rápido corre.
+
+## Preguntas de los simulacros del chat
+
+Preguntas de las rondas hechas en el chat antes del examen (ver `simulacro/resultados-chat.md`).
+
+### INF-41
+Entrenas un modelo de 70 mil millones de parámetros repartido entre las 8 GPUs de un nodo. ¿Qué factor pesa más para el rendimiento dentro del nodo?
+
+- A) La velocidad del disco local
+- B) La cantidad de núcleos de la CPU
+- C) El ancho de banda de NVLink y NVSwitch entre GPUs
+- D) La red de gestión fuera de banda
+
+**Respuesta: C.** Con el modelo repartido, las GPUs intercambian datos todo el tiempo. Dentro del nodo, ese tráfico va por NVLink y NVSwitch.
+
+### INF-42
+Una sala con enfriamiento por aire limitado recibirá un rack de DGX H100. ¿Qué dato necesitas primero?
+
+- A) El consumo de potencia y el calor (TDP) por servidor
+- B) El color del cableado
+- C) La versión de Python
+- D) El nombre del modelo a entrenar
+
+**Respuesta: A.** La potencia y el calor deciden si la sala puede alimentar y enfriar el rack.
+
+### INF-43
+Una empresa ya tiene switches Ethernet de 400G y no quiere comprar InfiniBand, pero quiere RDMA para entrenar. ¿Qué elige y qué debe configurar?
+
+- A) MIG y time-slicing
+- B) NVLink entre servidores
+- C) vGPU y una licencia
+- D) RoCE (o Spectrum-X), con red sin pérdida (PFC y ECN)
+
+**Respuesta: D.** RoCE da RDMA sobre Ethernet, pero necesita una red sin pérdida.
+
+### INF-44
+Un hospital procesa imágenes en el quirófano con latencia menor a 20 ms y sin enviar datos fuera. ¿Qué arquitectura conviene?
+
+- A) Inferencia en la nube pública
+- B) Inferencia en el borde, con una plataforma como Clara Holoscan
+- C) Entrenar el modelo dentro del quirófano
+- D) Un SuperPOD en otro país
+
+**Respuesta: B.** El borde da baja latencia y deja los datos en el sitio.
+
+### INF-45
+Un servidor nuevo tiene tarjeta y switch InfiniBand NDR (400 Gb/s), pero el enlace marca 200 Gb/s. ¿Qué revisas primero?
+
+- A) El cable, el transceptor y la negociación de velocidad del puerto
+- B) La versión de CUDA
+- C) El tamaño del lote
+- D) La licencia vGPU
+
+**Respuesta: A.** Una velocidad baja en el enlace es un problema físico o de negociación. El lote no toca la red.
+
+### INF-46
+Un pipeline lee imágenes de NVMe y las decodifica en la CPU. La GPU está al 30%. ¿Qué combinación ayuda más?
+
+- A) MIG y time-slicing
+- B) Más épocas
+- C) NVSwitch
+- D) DALI (decodificar en GPU) y GPUDirect Storage
+
+**Respuesta: D.** DALI quita la decodificación de la CPU, y GPUDirect Storage lleva los datos del disco a la GPU.
+
+### INF-47
+¿Qué ventaja principal tiene GH200 para un modelo que supera la memoria de la GPU?
+
+- A) Usa Wi-Fi
+- B) Quita la necesidad de red
+- C) La GPU accede a la memoria de la CPU con coherencia por NVLink-C2C
+- D) Cifra los datos
+
+**Respuesta: C.** GH200 une la CPU Grace y la GPU con memoria coherente. La red entre nodos sigue haciendo falta.
+
+### INF-48
+Instalas una red InfiniBand nueva. Los cables están bien y los puertos activos, pero ningún nodo ve a los demás. ¿Qué falta?
+
+- A) Una licencia vGPU
+- B) El módulo MIG
+- C) Más cables
+- D) Un Subnet Manager en ejecución
+
+**Respuesta: D.** Sin Subnet Manager (como OpenSM) no hay direcciones ni rutas.
+
+### INF-49
+Un cable HDR de 200 Gb/s une una tarjeta NDR y un switch NDR. ¿Qué velocidad esperas en el enlace?
+
+- A) 400 Gb/s
+- B) 200 Gb/s, limitada por el cable
+- C) 100 Gb/s
+- D) 800 Gb/s
+
+**Respuesta: B.** El enlace va a la velocidad de la pieza más lenta.
+
+### INF-50
+¿Qué une la CPU Grace con la GPU en un superchip, y qué ventaja da frente a PCIe?
+
+- A) PCIe Gen3, porque es más barato
+- B) Ethernet, porque es más común
+- C) NVLink-C2C, con mucho más ancho de banda y memoria coherente
+- D) SATA, porque es más estable
+
+**Respuesta: C.** Ethernet une servidores. Dentro del superchip, el enlace es NVLink-C2C.
+
+### INF-51
+Un DGX tiene 8 GPUs y un modelo enorme reparte sus capas entre ellas, con mucho intercambio de datos. ¿Qué evita que PCIe sea el cuello de botella?
+
+- A) Una DPU BlueField
+- B) Más RAM del servidor
+- C) NVLink y NVSwitch
+- D) Un disco NVMe
+
+**Respuesta: C.** NVLink y NVSwitch unen las 8 GPUs todas con todas, mucho más rápido que PCIe.
+
+### INF-52
+Un clúster de entrenamiento usa InfiniBand. Para acelerar el all-reduce, quieren que los propios switches hagan parte de la suma. ¿Qué tecnología es?
+
+- A) PFC
+- B) ECN
+- C) DOCA
+- D) SHARP
+
+**Respuesta: D.** SHARP hace la reducción dentro de los switches.
+
+### INF-53
+Una startup quiere servir un modelo pequeño de visión en muchos servidores, con poco consumo y bajo costo, sin entrenar. ¿Qué GPU elige?
+
+- A) B200
+- B) H200
+- C) L4
+- D) A100 80 GB
+
+**Respuesta: C.** La L4 es para inferencia eficiente y de bajo consumo.
+
+### INF-54
+Un laboratorio quiere partir cada GPU en instancias aisladas por hardware para estudiantes con contenedores. Puede comprar T4, A10 o A100. ¿Cuál elige?
+
+- A) A100
+- B) T4
+- C) A10
+- D) Cualquiera, todas tienen MIG
+
+**Respuesta: A.** De esas tres, solo la A100 tiene MIG.
+
+### INF-55
+Un equipo hace inferencia de un LLM enorme. No cabe en una H100 de 80 GB y quieren seguir en Hopper. ¿Qué elige?
+
+- A) A10
+- B) H200 de 141 GB
+- C) T4
+- D) L4
+
+**Respuesta: B.** La H200 es Hopper, con 141 GB de HBM3e.
+
+### INF-56
+Una empresa quiere usar FP4 en inferencia para sacar el máximo rendimiento por vatio. ¿Qué arquitectura necesita como mínimo?
+
+- A) Ampere
+- B) Turing
+- C) Hopper
+- D) Blackwell
+
+**Respuesta: D.** FP4 llega con Blackwell. Hopper trajo FP8.
+
+### INF-57
+¿Qué significa la "G" en GH200?
+
+- A) Que es una GPU de juegos
+- B) Que lleva una CPU Grace junto a la GPU Hopper
+- C) Que tiene memoria GDDR
+- D) Que es una versión de gama baja
+
+**Respuesta: B.** La G inicial indica que lleva una CPU Grace.
+
+### INF-58
+Instalas un clúster InfiniBand nuevo. `ibstat` muestra los puertos en `Initializing` y nunca pasan a `Active`. ¿Qué falta?
+
+- A) Un Subnet Manager, por ejemplo OpenSM o el de UFM
+- B) La licencia de vGPU
+- C) Activar MIG
+- D) Más memoria HBM
+
+**Respuesta: A.** Los puertos se quedan en `Initializing` hasta que un Subnet Manager configura la red.
+
+### INF-59
+Un equipo elige GPU para entrenar un modelo de 70 mil millones de parámetros. Duda entre una L4 y una H100. ¿Qué característica de la H100 pesa más?
+
+- A) Tiene RT Cores para ray tracing
+- B) Consume menos energía
+- C) Usa memoria GDDR6
+- D) Tiene memoria HBM con mucho más ancho de banda y capacidad
+
+**Respuesta: D.** Entrenar modelos grandes pide HBM. La L4 usa GDDR6 y es para inferencia.
 
 <!-- fuentes -->
 ---

@@ -1,4 +1,4 @@
-# Operaciones (32 preguntas)
+# Operaciones (43 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · [Preguntas: infraestructura](01-infraestructura.md) · [Preguntas: IA](02-conocimientos-de-ia.md) · **Preguntas: operaciones** · [Simulacro](../simulacro/simulacro.html)
@@ -327,6 +327,120 @@ Un contenedor con una versión nueva de CUDA falla en un nodo con un driver muy 
 - D) Actualizar el driver del nodo a una versión compatible con esa CUDA
 
 **Respuesta: D.** El driver debe ser igual o más nuevo que lo que pide la versión de CUDA.
+
+## Preguntas de los simulacros del chat
+
+Preguntas de las rondas hechas en el chat antes del examen (ver `simulacro/resultados-chat.md`).
+
+### OPS-33
+Un nodo muestra errores XID repetidos y trabajos que fallan. ¿Qué haces antes de devolverlo al clúster?
+
+- A) Reiniciar los pods y seguir
+- B) Subir el tamaño del lote
+- C) Drenarlo, correr `dcgmi diag`, revisar los logs y reemplazar la GPU si falla
+- D) Cambiar la versión de Python
+
+**Respuesta: C.** Primero se aísla el nodo y se diagnostica el hardware.
+
+### OPS-34
+Varios equipos comparten un clúster Kubernetes con GPUs y uno acapara todas. ¿Qué usas para limitarlo?
+
+- A) ResourceQuota por namespace sobre `nvidia.com/gpu`, y colas como Kueue
+- B) Más RAM
+- C) Un Ingress
+- D) NVSwitch
+
+**Respuesta: A.** ResourceQuota pone un tope de GPUs por equipo. Kueue ordena los trabajos.
+
+### OPS-35
+Un trabajo de Slurm queda en PENDING durante horas, aunque hay GPUs libres en otra partición. ¿Qué revisas?
+
+- A) La temperatura de la sala
+- B) El tema de Jupyter
+- C) La versión de Python
+- D) La razón en `squeue`, la partición, los límites y los recursos que pide el script
+
+**Respuesta: D.** `squeue` muestra por qué espera el trabajo.
+
+### OPS-36
+La latencia de inferencia sube en horas pico y las GPUs están al 100%. ¿Qué haces?
+
+- A) Escalar réplicas (HPA) o agregar GPUs, y usar dynamic batching
+- B) Bajar el tamaño del modelo a la mitad sin probar
+- C) Reiniciar los nodos cada hora
+- D) Quitar el monitoreo
+
+**Respuesta: A.** Falta capacidad: más réplicas o más GPUs.
+
+### OPS-37
+Una empresa quiere que una sola A100 sirva a 3 equipos con contenedores en Kubernetes. Cada equipo necesita memoria garantizada que nadie le quite. ¿Qué configura?
+
+- A) MIG
+- B) Time-slicing
+- C) vGPU con licencia
+- D) Passthrough
+
+**Respuesta: A.** MIG da memoria y cálculo propios por hardware, para contenedores.
+
+### OPS-38
+Tras actualizar el driver en un nodo, los pods con GPU fallan. Los nodos con el driver anterior funcionan. ¿Qué haces primero?
+
+- A) Drenar el nodo, revisar la compatibilidad del driver con CUDA y el GPU Operator, y volver a la versión anterior si hace falta
+- B) Reinstalar todo el clúster
+- C) Subir la memoria de los pods
+- D) Apagar el monitoreo
+
+**Respuesta: A.** El cambio fue el driver, así que se aísla el nodo y se revisa la compatibilidad.
+
+### OPS-39
+Quieres alertas cuando la temperatura de una GPU pase de 85 °C en cualquier nodo del clúster. ¿Qué combinación usas?
+
+- A) TensorRT y Triton
+- B) NCCL y Slurm
+- C) DCGM Exporter, Prometheus con reglas de alerta, y Grafana
+- D) cuDNN y DALI
+
+**Respuesta: C.** DCGM Exporter publica la temperatura y Prometheus dispara la alerta.
+
+### OPS-40
+Un contenedor nuevo de PyTorch hecho para CUDA 12.4 falla al arrancar con "CUDA driver version is insufficient for CUDA runtime version". Las GPUs se ven sanas en `nvidia-smi`. ¿Qué haces?
+
+- A) Reescribir el modelo en TensorFlow
+- B) Bajar el tamaño del lote
+- C) Actualizar el driver del nodo a una versión que soporte CUDA 12.4
+- D) Activar MIG
+
+**Respuesta: C.** El driver debe ser igual o más nuevo que lo que pide la versión de CUDA.
+
+### OPS-41
+Un hospital usa VMware y quiere dar GPU a 30 máquinas virtuales de médicos que ven imágenes 3D. Tiene GPUs L4. ¿Qué tecnología usa?
+
+- A) MIG
+- B) NVLink
+- C) vGPU
+- D) SHARP
+
+**Respuesta: C.** Máquinas virtuales piden vGPU, y la L4 no tiene MIG.
+
+### OPS-42
+Un equipo necesita instalar el sistema operativo en 200 servidores nuevos, mantenerlos con la misma configuración, montar Slurm y ver su salud desde una consola web. ¿Qué herramienta de NVIDIA usa?
+
+- A) Base Command Manager (BCM)
+- B) TensorRT
+- C) NIM
+- D) Riva
+
+**Respuesta: A.** BCM aprovisiona, configura, monta el planificador y monitorea. Su consola web es Base View.
+
+### OPS-43
+Un nodo con 8 A100 tiene la GPU 3 con errores ECC no corregibles. ¿Qué haces?
+
+- A) Subir el tamaño del lote
+- B) Activar MIG en esa GPU
+- C) Ignorarlo si los trabajos siguen corriendo
+- D) Drenar el nodo, mover los trabajos y revisar o reemplazar esa GPU
+
+**Respuesta: D.** Un ECC no corregible es falla de hardware.
 
 <!-- fuentes -->
 ---

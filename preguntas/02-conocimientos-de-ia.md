@@ -1,4 +1,4 @@
-# Conocimientos de IA (39 preguntas)
+# Conocimientos de IA (68 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · [Preguntas: infraestructura](01-infraestructura.md) · **Preguntas: IA** · [Preguntas: operaciones](03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
@@ -407,6 +407,300 @@ Un modelo de contratación trata peor a un grupo de personas, porque sus datos d
 - D) Auditar y balancear los datos, y evaluar el modelo por grupo
 
 **Respuesta: D.** El sesgo viene de los datos. En IA responsable se revisan los datos y se mide el resultado por grupo.
+
+## Preguntas de los simulacros del chat
+
+Preguntas de las rondas hechas en el chat antes del examen (ver `simulacro/resultados-chat.md`).
+
+### IA-40
+Un modelo de visión entrenado con fotos de día falla con fotos de noche en producción. ¿Qué describe mejor el problema?
+
+- A) Fallo de ECC
+- B) Los datos de producción no se parecen a los de entrenamiento
+- C) Poca memoria de GPU
+- D) Falta de NVLink
+
+**Respuesta: B.** Es deriva de datos: el modelo nunca vio ese tipo de datos.
+
+### IA-41
+Un asistente debe responder con políticas internas que cambian cada semana y citar el documento. ¿Qué arquitectura usas?
+
+- A) RAG con embeddings y base de datos vectorial
+- B) Entrenar el modelo de cero cada semana
+- C) Subir la temperatura
+- D) Cuantizar a INT8
+
+**Respuesta: A.** RAG busca el documento al momento y lo da al modelo, sin reentrenar.
+
+### IA-42
+¿Qué ventaja da la precisión mixta (FP16 o FP8 junto con FP32) al entrenar?
+
+- A) Elimina la necesidad de GPU
+- B) Aumenta el consumo de memoria
+- C) Reduce memoria y acelera el cálculo, con calidad parecida
+- D) Cifra los pesos
+
+**Respuesta: C.** Menos bits por número significa menos memoria y más velocidad.
+
+### IA-43
+Tras muchas épocas, el error de entrenamiento es 0.90 y el de validación 0.92. Los dos son altos. ¿Qué pasa?
+
+- A) Overfitting
+- B) Deriva de datos
+- C) Fuga de datos
+- D) Underfitting: el modelo no aprendió lo suficiente
+
+**Respuesta: D.** Los dos errores altos indican underfitting. En overfitting, el de entrenamiento sería bajo.
+
+### IA-44
+Un LLM da respuestas a veces precisas y a veces inventadas, con temperatura 1.2. ¿Qué ajustas primero?
+
+- A) Subir la temperatura
+- B) Bajar la temperatura
+- C) Quitar la ventana de contexto
+- D) Cambiar de GPU
+
+**Respuesta: B.** Una temperatura alta da respuestas más variadas y menos estables.
+
+### IA-45
+Tienes 20,000 tickets de soporte ya clasificados por personas en 5 categorías. Quieres un modelo que clasifique los nuevos. ¿Qué enfoque usas?
+
+- A) No supervisado
+- B) Por refuerzo
+- C) Clustering
+- D) Supervisado
+
+**Respuesta: D.** Hay datos con etiqueta, así que es supervisado. Por refuerzo es un agente que aprende con premios.
+
+### IA-46
+¿Qué es un embedding?
+
+- A) Un vector de números que representa el significado de un texto o una imagen
+- B) Un tipo de GPU
+- C) Un formato de precisión
+- D) Un switch de red
+
+**Respuesta: A.** Las cosas parecidas tienen embeddings parecidos.
+
+### IA-47
+Entrenas un modelo en 64 GPUs. Cada GPU tiene una copia del modelo y recibe una parte del lote de datos. ¿Qué técnica es?
+
+- A) Model parallelism
+- B) Pipeline parallelism
+- C) Data parallelism
+- D) Early stopping
+
+**Respuesta: C.** Data parallelism copia el modelo y reparte los datos.
+
+### IA-48
+¿Por qué entrenar un modelo necesita más memoria de GPU que usarlo para inferencia?
+
+- A) Porque usa menos datos
+- B) Porque guarda gradientes, estados del optimizador y activaciones
+- C) Porque usa INT8
+- D) Porque no usa Tensor Cores
+
+**Respuesta: B.** La inferencia no calcula gradientes. El entrenamiento sí, y los guarda.
+
+### IA-49
+Una empresa tiene miles de transacciones sin etiqueta. Quiere encontrar patrones raros que puedan ser fraude, sin ejemplos previos. ¿Qué enfoque usa?
+
+- A) Supervisado
+- B) Por refuerzo
+- C) No supervisado (detección de anomalías)
+- D) Fine-tuning
+
+**Respuesta: C.** Sin etiquetas, el modelo busca lo que se sale de lo normal.
+
+### IA-50
+Un sistema de un almacén aprende qué ruta tomar probando caminos y ganando puntos por entregar rápido. ¿Qué tipo de aprendizaje es?
+
+- A) Por refuerzo
+- B) Supervisado
+- C) No supervisado
+- D) RAG
+
+**Respuesta: A.** Aprende de premios y castigos.
+
+### IA-51
+Entrenas con 8 GPUs en un servidor usando data parallelism. En cada paso, las GPUs esperan mucho para ponerse de acuerdo. ¿Qué operación es la que tarda?
+
+- A) Checkpointing
+- B) All-reduce de los gradientes
+- C) Cuantización
+- D) Dynamic batching
+
+**Respuesta: B.** El all-reduce promedia los gradientes de todas las GPUs en cada paso.
+
+### IA-52
+Un modelo clasifica fotos de perros y gatos. ¿Qué tipo de modelo es la opción clásica para imágenes?
+
+- A) CNN (red neuronal convolucional)
+- B) Regresión lineal
+- C) k-means
+- D) Árbol de decisión
+
+**Respuesta: A.** La CNN busca bordes y formas. k-means agrupa sin etiquetas, no clasifica imágenes.
+
+### IA-53
+Un LLM tiene una ventana de contexto de 8,000 tokens. Un usuario pega un documento de 20,000 tokens y el modelo "olvida" el inicio. ¿Qué solución es más adecuada?
+
+- A) Subir la temperatura
+- B) Pasar a INT8
+- C) Partir el documento y usar RAG para traer solo las partes relevantes
+- D) Entrenar más épocas
+
+**Respuesta: C.** RAG mete en el contexto solo lo que hace falta.
+
+### IA-54
+Un equipo tiene datos en tablas de clientes y quiere predecir quién cancelará el servicio, acelerado en GPU. ¿Qué herramienta de NVIDIA encaja mejor?
+
+- A) Riva
+- B) RAPIDS (cuDF y cuML)
+- C) Omniverse
+- D) DRIVE
+
+**Respuesta: B.** Datos en tablas en GPU: RAPIDS. Riva es voz.
+
+### IA-55
+La pérdida baja muy despacio y casi no cambia después de muchas épocas. Los errores de entrenamiento y de validación siguen altos. ¿Qué ajuste probarías primero?
+
+- A) Quitar el conjunto de validación
+- B) Bajar el lote a 1
+- C) Agregar dropout
+- D) Un modelo con más capacidad o una tasa de aprendizaje mejor ajustada
+
+**Respuesta: D.** Es underfitting: hay que empujar al modelo. Dropout lo frena más.
+
+### IA-56
+Un data scientist entrena una CNN en PyTorch sobre una H100. Las convoluciones corren rápido, pero nunca escribió código para la GPU. ¿Qué componente da esas convoluciones rápidas?
+
+- A) TensorRT
+- B) cuDNN
+- C) Triton Inference Server
+- D) DCGM
+
+**Respuesta: B.** cuDNN trae las operaciones de aprendizaje profundo ya optimizadas.
+
+### IA-57
+¿Qué afirmación sobre CUDA es correcta?
+
+- A) CUDA es un framework de aprendizaje automático como PyTorch
+- B) CUDA es una herramienta para servir modelos
+- C) CUDA solo se usa en inferencia
+- D) CUDA es la plataforma de cálculo paralelo de NVIDIA, con modelo de programación, compilador, runtime y librerías
+
+**Respuesta: D.** CUDA es una plataforma. Los frameworks corren encima de ella.
+
+### IA-58
+Un modelo entrena en 16 GPUs en 2 servidores con data parallelism. ¿Qué librería de CUDA usan PyTorch y TensorFlow para promediar los gradientes entre GPUs?
+
+- A) NCCL
+- B) cuBLAS
+- C) cuDNN
+- D) cuDF
+
+**Respuesta: A.** "Entre GPUs" apunta a NCCL. cuBLAS y cuDNN trabajan dentro de una sola GPU.
+
+### IA-59
+Un equipo quiere evitar conflictos de versiones entre el framework, CUDA y cuDNN al montar un clúster nuevo. ¿Cuál es la opción más directa?
+
+- A) Compilar cada librería desde el código en cada nodo
+- B) Usar contenedores de NGC, que traen el framework, CUDA y sus librerías ya probados juntos
+- C) Instalar la versión más nueva de cada pieza por separado
+- D) Usar solo la CPU
+
+**Respuesta: B.** NGC trae versiones que funcionan juntas.
+
+### IA-60
+Un modelo de fraude da 60% de exactitud en entrenamiento y 59% en validación, después de muchas épocas. ¿Qué haces?
+
+- A) Agregar dropout
+- B) Parar antes (early stopping)
+- C) Usar un modelo con más capacidad o mejores variables de entrada
+- D) Quitar datos de entrenamiento
+
+**Respuesta: C.** Los dos errores altos y parecidos son underfitting.
+
+### IA-61
+Durante el entrenamiento, la pérdida sube y baja con saltos grandes y nunca baja de forma estable. ¿Qué pasa con los pasos del gradiente?
+
+- A) La tasa de aprendizaje es muy alta, y los pasos se pasan del mínimo
+- B) La tasa de aprendizaje es muy baja
+- C) El modelo está en inferencia
+- D) Falta MIG
+
+**Respuesta: A.** Pasos muy grandes hacen que el error rebote. Se baja la tasa.
+
+### IA-62
+Un banco tiene millones de filas de transacciones (monto, hora, país). Quiere clasificarlas rápido en GPU con un modelo clásico de árboles. ¿Qué usa?
+
+- A) Una CNN con Riva
+- B) Un transformer con NeMo
+- C) XGBoost o cuML, con cuDF de RAPIDS
+- D) Omniverse
+
+**Respuesta: C.** Tablas más árboles en GPU es RAPIDS.
+
+### IA-63
+En data parallelism con 8 GPUs, ¿qué se promedia entre todas las GPUs después de cada paso?
+
+- A) Los datos de entrada
+- B) Los gradientes
+- C) Las imágenes
+- D) Las etiquetas
+
+**Respuesta: B.** Así todas las copias del modelo siguen iguales.
+
+### IA-64
+Una empresa quiere desplegar hoy mismo un LLM optimizado en Kubernetes, con una API compatible con OpenAI, sin armar el servidor ni convertir el modelo. ¿Qué usa?
+
+- A) TensorRT solo
+- B) Un NIM
+- C) cuDNN
+- D) Slurm
+
+**Respuesta: B.** Un NIM trae el modelo, el motor optimizado y la API en un contenedor.
+
+### IA-65
+Un modelo da 97% de exactitud en entrenamiento y 71% en validación. ¿Qué haces?
+
+- A) Agregar dropout o early stopping
+- B) Usar un modelo más grande
+- C) Subir la tasa de aprendizaje
+- D) Quitar el conjunto de validación
+
+**Respuesta: A.** Es overfitting: hay que frenar al modelo.
+
+### IA-66
+Una red neuronal entrena, pero la pérdida baja muy despacio, casi nada por época. ¿Qué ajuste del descenso del gradiente probarías?
+
+- A) Bajar aún más la tasa de aprendizaje
+- B) Subir la tasa de aprendizaje con cuidado
+- C) Quitar los gradientes
+- D) Pasar a INT8
+
+**Respuesta: B.** Los pasos son muy chicos. Si la pérdida saltara, habría que bajar la tasa.
+
+### IA-67
+Un servicio de Triton recibe muchas peticiones pequeñas y la GPU está al 30%. ¿Qué función de Triton activas primero?
+
+- A) Ensembles
+- B) Versiones de modelo
+- C) Dynamic batching
+- D) Puerto de métricas
+
+**Respuesta: C.** Dynamic batching junta las peticiones en lotes y aprovecha la GPU.
+
+### IA-68
+¿Qué afirmación sobre una red neuronal es correcta?
+
+- A) Es el único tipo de modelo de aprendizaje automático
+- B) Aprende ajustando sus pesos con backpropagation y descenso del gradiente
+- C) No necesita datos
+- D) Solo funciona en la CPU
+
+**Respuesta: B.** Hay otros modelos (árboles, regresión, k-means), y las redes corren sobre todo en GPU.
 
 <!-- fuentes -->
 ---

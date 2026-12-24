@@ -14,13 +14,15 @@ Notas de estudio en español. Creadas con Kiro Crew.
 | [`temas/04-operaciones-y-monitoreo.md`](temas/04-operaciones-y-monitoreo.md) | DCGM, NVML, Nsight, Kubernetes, Slurm, MIG, vGPU |
 | [`temas/05-fundamentos-de-ia.md`](temas/05-fundamentos-de-ia.md) | Overfitting, datos, ciclo de vida, borde vs nube |
 | [`temas/06-siglas.md`](temas/06-siglas.md) | Cuadro de siglas para memorizar |
-| [`preguntas/01-infraestructura.md`](preguntas/01-infraestructura.md) | 40 preguntas (INF-01 a INF-40) |
-| [`preguntas/02-conocimientos-de-ia.md`](preguntas/02-conocimientos-de-ia.md) | 39 preguntas (IA-01 a IA-39) |
-| [`preguntas/03-operaciones.md`](preguntas/03-operaciones.md) | 32 preguntas (OPS-01 a OPS-32) |
+| [`preguntas/01-infraestructura.md`](preguntas/01-infraestructura.md) | 59 preguntas (INF-01 a INF-59) |
+| [`preguntas/02-conocimientos-de-ia.md`](preguntas/02-conocimientos-de-ia.md) | 68 preguntas (IA-01 a IA-68) |
+| [`preguntas/03-operaciones.md`](preguntas/03-operaciones.md) | 43 preguntas (OPS-01 a OPS-43) |
 
-Progreso: 111 preguntas (40 infraestructura, 39 conocimientos de IA, 32 operaciones).
+Progreso: 170 preguntas (59 infraestructura, 68 conocimientos de IA, 43 operaciones). Incluye las 59 preguntas de los simulacros hechos en el chat.
 
 Simulacro con tiempo: abre `simulacro/simulacro.html` en el navegador. Lo genera `simulacro/generar_simulacro.py` a partir de los archivos de `preguntas/`.
+
+Resultados de los simulacros en el chat y los fallos a repasar: [`simulacro/resultados-chat.md`](simulacro/resultados-chat.md).
 | [`infografias/`](infografias/) | Infografías (guardar aquí las imágenes para Medium) |
 
 ## Áreas del examen (aproximado, confirmar en la página oficial)
