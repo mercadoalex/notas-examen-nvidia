@@ -68,6 +68,7 @@ SOURCES = {
     "temas/02-redes-y-datos.md": [
         CERT,
         ("NVIDIA InfiniBand", "https://www.nvidia.com/en-us/networking/products/infiniband/"),
+        ("OpenSM (GitHub, linux-rdma)", "https://github.com/linux-rdma/opensm"),
         ("NVIDIA Spectrum-X", "https://www.nvidia.com/en-us/networking/spectrumx/"),
         ("GPUDirect RDMA: documentación", "https://docs.nvidia.com/cuda/gpudirect-rdma/index.html"),
         ("GPUDirect Storage: documentación", "https://docs.nvidia.com/gpudirect-storage/"),

@@ -164,7 +164,7 @@ NVIDIA también ofrece **Spectrum-X**, que es Ethernet ya afinado para IA.
 **Piezas de InfiniBand que debes conocer:**
 - **ConnectX**: la tarjeta de red del servidor.
 - **Quantum**: los switches.
-- **Subnet Manager** (y **UFM (Unified Fabric Manager: gestiona la red InfiniBand)** para gestionar): reparte rutas. Sin él, la red no arranca.
+- **Subnet Manager** (y **UFM (Unified Fabric Manager: gestiona la red InfiniBand)** para gestionar): reparte rutas. Sin él, la red no arranca. El más común es **OpenSM**, gratuito y de código abierto. Da una dirección (LID) a cada puerto, calcula las rutas y las escribe en los switches. Sin él, los puertos se quedan en `Initializing`. Detalles en `02-redes-y-datos.md`.
 - **SHARP (Scalable Hierarchical Aggregation and Reduction Protocol)**: el switch mismo suma datos, y el all-reduce va más rápido.
 - Velocidades: EDR 100 Gb/s, HDR 200 Gb/s, NDR 400 Gb/s.
 

@@ -29,6 +29,39 @@ Un equipo lee o escribe la memoria de otro sin usar la CPU de ninguno. Baja la l
 
 InfiniBand es sin pérdida de fábrica (control de flujo por créditos).
 
+### OpenSM: el Subnet Manager
+
+**OpenSM** es el **Subnet Manager** gratuito y de código abierto para InfiniBand. Toda red InfiniBand necesita un Subnet Manager funcionando en algún lugar, y OpenSM es el más común.
+
+**Por qué hace falta:** los switches Ethernet aprenden las rutas solos. Los switches InfiniBand no. Un programa central tiene que configurar toda la red, y ese programa es el Subnet Manager.
+
+| Tarea | Qué hace OpenSM |
+|---|---|
+| Descubrir | Encuentra cada switch, cable y puerto de la red |
+| Dar direcciones | Le da a cada puerto un **LID** (Local Identifier), su dirección dentro de la red |
+| Calcular rutas | Calcula los caminos entre todos los nodos y los escribe en los switches |
+| Particiones y QoS | Divide la red en grupos aislados (como VLANs) y fija prioridades de tráfico |
+| Vigilar cambios | Si falla un cable o un switch, vuelve a calcular las rutas |
+
+**Alta disponibilidad:** se corren varios Subnet Managers. Uno es el **maestro** y los demás esperan en **standby**. Si el maestro cae, uno de ellos toma su lugar.
+
+**Qué pasa sin él:** los puertos se quedan en estado `Initializing` y nunca llegan a `Active`. Los nodos no se ven entre sí, aunque los cables estén bien.
+
+| Comando | Muestra |
+|---|---|
+| `ibstat` | Estado del puerto (`Active` o `Initializing`) y su velocidad |
+| `sminfo` | Qué Subnet Manager es el maestro |
+
+**Dónde puede correr el Subnet Manager:**
+
+| Opción | Qué es |
+|---|---|
+| OpenSM en un servidor | Gratis, de código abierto, viene con los drivers de InfiniBand |
+| Dentro de un switch administrable | El switch corre el Subnet Manager |
+| UFM (Unified Fabric Manager) | Plataforma de gestión de NVIDIA. Incluye un Subnet Manager, más monitoreo, vista de la topología y alertas. |
+
+**Para el examen:** "red InfiniBand nueva, cables bien, puertos encendidos, pero los nodos no se ven" significa que **no hay un Subnet Manager funcionando**. Se arranca OpenSM, o se activa el Subnet Manager en un switch o en UFM.
+
 ## RoCE
 
 RDMA over Converged Ethernet. RDMA sobre Ethernet.
@@ -101,6 +134,7 @@ Conjunto de tecnologías para mover datos rápido: GPUDirect RDMA, GPUDirect Sto
 
 - [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
 - [NVIDIA InfiniBand](https://www.nvidia.com/en-us/networking/products/infiniband/)
+- [OpenSM (GitHub, linux-rdma)](https://github.com/linux-rdma/opensm)
 - [NVIDIA Spectrum-X](https://www.nvidia.com/en-us/networking/spectrumx/)
 - [GPUDirect RDMA: documentación](https://docs.nvidia.com/cuda/gpudirect-rdma/index.html)
 - [GPUDirect Storage: documentación](https://docs.nvidia.com/gpudirect-storage/)
