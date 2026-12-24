@@ -89,6 +89,19 @@ Framework de sistemas de recomendación en GPU. Tablas de embeddings muy grandes
 Productos vGPU: vCS (cómputo e IA), vWS (estación gráfica), vPC (escritorios), vApps.
 Hipervisores: VMware vSphere, KVM, Citrix, Nutanix.
 
+**MIG y vGPU se pueden combinar.** Con **MIG-backed vGPU**, cada máquina virtual recibe su propia pieza MIG. Así se tienen VMs **y** aislamiento por hardware. Solo funciona en GPUs que soportan MIG (A100, H100, H200, B200).
+
+**Cuál elegir:**
+
+| Si la pregunta dice... | Respuesta |
+|---|---|
+| Contenedores o pods, aislamiento garantizado | MIG |
+| Máquinas virtuales, escritorios virtuales, diseñadores | vGPU |
+| VMs y aislamiento por hardware | MIG + vGPU |
+| La mayor cantidad de usuarios por GPU, sin necesidad de aislamiento | Time-slicing |
+| Una VM necesita una GPU completa | Passthrough |
+| Una T4 o L4 que se debe compartir | vGPU o time-slicing (no tienen MIG) |
+
 <!-- fuentes -->
 ---
 
