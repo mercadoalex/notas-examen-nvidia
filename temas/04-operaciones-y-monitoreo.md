@@ -30,6 +30,54 @@
 
 Comandos útiles: `nvidia-smi`, `nvidia-smi topo -m`, `nvidia-smi mig -lgi`, `nvidia-smi -pm 1` (modo persistencia).
 
+## Base Command Manager (BCM)
+
+**BCM (Base Command Manager)** es el software de NVIDIA para **construir, gestionar y vigilar un clúster completo**, desde los servidores sin sistema operativo hasta los trabajos que corren. Antes se llamaba **Bright Cluster Manager**; NVIDIA compró Bright y le cambió el nombre.
+
+| Tarea | Qué hace BCM |
+|---|---|
+| Aprovisionar | Instala la imagen del sistema operativo en los nodos, de uno a miles |
+| Configurar | Mantiene todos los nodos iguales: drivers, paquetes, red |
+| Orquestar | Instala e integra **Slurm** o **Kubernetes**, y trabaja con **Run:ai** |
+| Monitorear | Revisiones de salud, métricas en vivo y paneles listos de uso y cuellos de botella |
+| Escalar | Enciende y apaga nodos según la demanda. **Cluster on Demand** crea un clúster completo en la nube pública y luego lo borra. |
+| Hardware mixto | GPUs de NVIDIA, otros aceleradores, CPUs x86 y Arm, en una sola consola |
+
+**Cómo se usa:**
+
+| Interfaz | Qué es |
+|---|---|
+| Base View | Interfaz web para el día a día: salud, uso, paneles, asistentes de instalación |
+| CLI (`cmsh`) | Línea de comandos completa, para scripts y automatización |
+| API | Para integrar con otras herramientas |
+
+**Licencia:**
+
+| Opción | Qué incluye |
+|---|---|
+| Licencia gratuita | Hasta 8 aceleradores por sistema, en clústeres de cualquier tamaño. Sin soporte. NVIDIA dice que estas condiciones pueden cambiar. |
+| NVIDIA AI Enterprise | BCM con soporte empresarial, más el catálogo de software de IA de NVIDIA |
+| NVIDIA Mission Control | Todo lo de BCM, más herramientas para validar y operar una "fábrica de IA" completa |
+
+**No confundas los dos "Base Command":**
+
+| | Base Command Manager (BCM) | Base Command Platform |
+|---|---|---|
+| Qué es | Software que instalas en tu propio clúster | Servicio que NVIDIA aloja por ti |
+| Para quién | Administradores del clúster | Equipos que mandan trabajos de entrenamiento, por ejemplo en DGX Cloud |
+| Qué hace | Aprovisionar, configurar, monitorear, montar el planificador | Enviar trabajos, gestionar datasets, seguir experimentos |
+
+**Dónde encaja con las demás herramientas:**
+
+| Capa | Herramienta |
+|---|---|
+| Construir y operar el clúster completo | BCM (o Mission Control) |
+| Planificar trabajos | Slurm, Kubernetes, Run:ai |
+| Salud y métricas de las GPUs | DCGM |
+| Gráficas | Prometheus y Grafana, o los paneles de BCM |
+
+**Para el examen:** BCM no aparece por nombre en la lista oficial de temas, pero encaja en dos temas de Operaciones: "gestión y monitoreo del centro de datos de IA" y "orquestación del clúster y planificación de trabajos". "NVIDIA Base Command" también está en las lecturas sugeridas. Espera una o dos preguntas de alto nivel, del tipo "¿qué herramienta de NVIDIA aprovisiona, gestiona y monitorea un clúster de HPC e IA?". Los comandos de `cmsh` son poco probables en el nivel Associate.
+
 ## Errores XID
 
 Mensajes de error del driver, con número. Se ven en `dmesg` y en DCGM.
@@ -121,6 +169,8 @@ Pueden usarse juntos. Salió solo una pregunta.
 - [Kueue](https://kueue.sigs.k8s.io/)
 - [Prometheus: introducción](https://prometheus.io/docs/introduction/overview/)
 - [Grafana: documentación](https://grafana.com/docs/)
+- [NVIDIA Base Command Manager](https://www.nvidia.com/en-us/data-center/base-command/manager/)
+- [Base Command Manager: documentación](https://docs.nvidia.com/base-command-manager/)
 
 *Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
 

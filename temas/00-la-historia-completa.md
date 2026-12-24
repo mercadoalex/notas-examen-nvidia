@@ -247,7 +247,7 @@ Pueden usarse juntos. Para el examen, Slurm y Kubernetes salieron en una sola pr
 - **Taints y tolerations**: dejan los nodos con GPU solo para los pods de IA.
 - **ResourceQuota** o colas como **Kueue**: evitan que un equipo se quede con todas las GPUs.
 
-**Base Command** gestiona un clúster DGX para entrenar.
+**¿Y quién arma y cuida todo el clúster?** **Base Command Manager (BCM)**, antes Bright Cluster Manager. Instala el sistema operativo en cada nodo, los mantiene iguales, monta Slurm o Kubernetes, y vigila la salud y el uso. Se maneja con una interfaz web (Base View) o con la línea de comandos (`cmsh`). Tiene una licencia gratuita de hasta 8 aceleradores por sistema; el soporte viene con NVIDIA AI Enterprise. No lo confundas con **Base Command Platform**, un servicio alojado por NVIDIA para mandar trabajos de entrenamiento. Los detalles están en `04-operaciones-y-monitoreo.md`.
 
 **Pero entonces surge otro problema:** ya tenemos dónde entrenar. ¿Cómo se entrena bien?
 

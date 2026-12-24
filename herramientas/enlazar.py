@@ -107,6 +107,8 @@ SOURCES = {
         ("Kueue", "https://kueue.sigs.k8s.io/"),
         ("Prometheus: introducción", "https://prometheus.io/docs/introduction/overview/"),
         ("Grafana: documentación", "https://grafana.com/docs/"),
+        ("NVIDIA Base Command Manager", "https://www.nvidia.com/en-us/data-center/base-command/manager/"),
+        ("Base Command Manager: documentación", "https://docs.nvidia.com/base-command-manager/"),
     ],
     "temas/05-fundamentos-de-ia.md": [
         CERT,
