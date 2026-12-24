@@ -87,7 +87,17 @@ Framework de sistemas de recomendación en GPU. Tablas de embeddings muy grandes
 | Passthrough | Una GPU entera a una VM | Total |
 
 Productos vGPU: vCS (cómputo e IA), vWS (estación gráfica), vPC (escritorios), vApps.
-Hipervisores: VMware vSphere, KVM, Citrix, Nutanix.
+**Hipervisores compatibles con vGPU** (los principales):
+
+| Hipervisor | De quién |
+|---|---|
+| VMware vSphere (ESXi) | Broadcom (VMware) |
+| KVM (en Red Hat Enterprise Linux, Ubuntu y OpenShift) | Código abierto, Red Hat |
+| Citrix Hypervisor (XenServer) | Citrix |
+| Nutanix AHV | Nutanix |
+| Azure Local (antes Azure Stack HCI) | Microsoft |
+
+La lista exacta cambia con cada versión de vGPU: antes de comprar se revisa la matriz de soporte de NVIDIA. Para el examen basta con recordar VMware, KVM, Citrix y Nutanix. Lo clave: vGPU **necesita un hipervisor** compatible y una **licencia**. Sin hipervisor no hay vGPU; quedan MIG o time-slicing.
 
 **MIG y vGPU se pueden combinar.** Con **MIG-backed vGPU**, cada máquina virtual recibe su propia pieza MIG. Así se tienen VMs **y** aislamiento por hardware. Solo funciona en GPUs que soportan MIG (A100, H100, H200, B200).
 

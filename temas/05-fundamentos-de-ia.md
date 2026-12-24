@@ -80,6 +80,27 @@ Cómo verlo: el error de entrenamiento baja siempre. Cuando el error de validaci
 
 Regularización: L1/L2, dropout, early stopping, más datos o aumento de datos.
 
+## k-means: agrupar sin etiquetas
+
+**k-means** agrupa datos **sin etiquetas** en **k grupos** de cosas parecidas. Es aprendizaje **no supervisado** (clustering).
+
+| Paso | Qué hace |
+|---|---|
+| 1 | Eliges k, por ejemplo 3 grupos |
+| 2 | Pone 3 centros al azar |
+| 3 | Cada dato se va con el centro más cercano |
+| 4 | Mueve cada centro al medio de su grupo |
+| 5 | Repite hasta que los grupos ya no cambian |
+
+**Ejemplo:** una tienda agrupa a sus clientes por gasto y frecuencia de compra. Salen 3 grupos: "compran poco", "frecuentes" y "grandes compradores". Nadie le dijo los grupos antes.
+
+| Sirve para | No sirve para |
+|---|---|
+| Agrupar clientes, documentos o datos parecidos | Clasificar con etiquetas (perro o gato) |
+| Encontrar patrones sin respuesta conocida | Imágenes: para eso va la CNN |
+
+En GPU, k-means corre con **cuML** de RAPIDS.
+
 ## Datos
 
 | Conjunto | Uso |

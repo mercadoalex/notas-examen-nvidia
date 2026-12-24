@@ -150,6 +150,24 @@ Hasta 7 partes en A100 y H100 (la A100 tiene 7 bloques de cálculo). Se activa p
 
 Para actualizar un driver: drenar el nodo, actualizar, devolverlo al clúster.
 
+### Device plugin vs operador
+
+No son lo mismo: **el operador instala al device plugin.**
+
+| Pieza | Qué es | Qué hace |
+|---|---|---|
+| **Device plugin** | Un pod pequeño que corre en **cada nodo** con GPU | Le dice a Kubernetes "este nodo tiene 8 GPUs" (`nvidia.com/gpu: 8`) y entrega una GPU a cada contenedor que la pide |
+| **Operador** (GPU Operator) | Un programa que **instala y cuida** otros programas en el clúster | Instala en cada nodo el driver, el container toolkit, el device plugin, DCGM Exporter y el MIG Manager, y los mantiene al día |
+| **HPA** | Horizontal Pod Autoscaler | Crea más copias de un pod cuando sube la carga. No sabe nada de GPUs. |
+
+| La imagen | La parte real |
+|---|---|
+| El encargado de un edificio que instala la portería, la luz y el agua | GPU Operator |
+| El portero que dice cuántos lugares libres hay y los asigna | Device plugin |
+| Un vecino que pide un lugar | Un pod que pide `nvidia.com/gpu: 1` |
+
+**Por qué el pod queda en Pending sin device plugin:** Kubernetes no sabe que el nodo tiene GPUs, así que no tiene dónde ponerlo.
+
 ## Slurm vs Kubernetes
 
 | | Slurm | Kubernetes |
