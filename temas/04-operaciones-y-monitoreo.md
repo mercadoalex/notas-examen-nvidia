@@ -132,6 +132,15 @@ Desde la A100, la GPU puede apagar la fila de memoria dañada y usar una de repu
 
 ## MIG
 
+> **Salió en el examen real:** "¿hasta cuántas veces se puede partir una GPU con MIG?" La respuesta es **7**. Una A100, H100, H200 o B200 se parte en **hasta 7 instancias** aisladas por hardware. Recuérdalo como "MIG = 7".
+
+| Perfil MIG (A100 40 GB) | Cálculo | Memoria | Cuántas caben |
+|---|---|---|---|
+| 1g.5gb | 1/7 | 5 GB | 7 |
+| 2g.10gb | 2/7 | 10 GB | 3 |
+| 3g.20gb | 3/7 | 20 GB | 2 |
+| 7g.40gb | 7/7 | 40 GB | 1 |
+
 Hasta 7 partes en A100 y H100 (la A100 tiene 7 bloques de cálculo). Se activa por GPU y luego se crean instancias (`nvidia-smi mig -cgi 1g.5gb -C`). Por Kubernetes: MIG (Multi-Instance GPU: parte una GPU en instancias aisladas) Manager del GPU Operator.
 
 ## Kubernetes

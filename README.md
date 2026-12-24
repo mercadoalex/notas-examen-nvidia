@@ -64,6 +64,7 @@ Anotados por quien lo presentó el 2026-12-16.
 | DPU (para qué sirve) | Repasar |
 | Lectura o escritura al entrenar (salió dos veces) | Repasar: es sobre todo lectura |
 | Slurm vs Kubernetes | Una sola pregunta |
+| Cuántas partes da MIG | Respuesta: hasta 7 |
 
 <!-- fuentes -->
 ---
