@@ -58,6 +58,31 @@ Una tienda en línea quiere un **asistente de IA**. Debe responder preguntas de 
 
 **¿Cómo se le habla a la GPU?** Con **CUDA (Compute Unified Device Architecture)**, la plataforma de NVIDIA para programarla. Encima de CUDA hay librerías ya listas: **cuDNN** para redes neuronales, **cuBLAS** para matrices y **NCCL (NVIDIA Collective Communications Library: librería para que las GPUs se pasen datos entre ellas)** para que las GPUs se hablen entre sí.
 
+**¿Y dónde entran PyTorch y TensorFlow?** Son **frameworks de aprendizaje automático**: un conjunto de herramientas, librerías y código ya escrito que ayuda a construir, entrenar y probar modelos con facilidad. Casi nadie escribe CUDA a mano. Se escribe Python con un framework, y el framework baja por esta pila hasta la GPU:
+
+| Capa | Qué hace |
+|---|---|
+| Tu código en Python | `model(x)`, `loss.backward()` |
+| PyTorch / TensorFlow / JAX | Framework: arma, entrena y prueba el modelo |
+| cuDNN, cuBLAS, NCCL | Librerías de CUDA con operaciones rápidas ya hechas |
+| CUDA | Plataforma y runtime que mandan el trabajo a la GPU |
+| Driver de NVIDIA | Habla con el hardware |
+| GPU (Tensor Cores) | Hace las cuentas |
+
+Las tres librerías trabajan lado a lado:
+
+| Librería | Qué hace |
+|---|---|
+| cuDNN | Operaciones de aprendizaje profundo: convoluciones (CNN), celdas RNN, atención, normalización |
+| cuBLAS | Multiplicación de matrices |
+| NCCL | Comunicación entre GPUs (all-reduce) |
+
+Ojo: cuDNN **no optimiza tu modelo**. Es una caja de bloques ya listos y muy rápidos. El framework los usa en vez de escribir su propio código para la GPU. Optimizar el modelo entrenado es otro paso, y lo hace TensorRT.
+
+**Por qué esto le da ventaja a NVIDIA:** los frameworks más usados se construyen y afinan primero sobre esta pila. El mismo código en Python corre en cualquier GPU de NVIDIA, y se acelera con cada versión nueva de las librerías, sin cambiar nada. Los contenedores de **NGC** traen el framework, CUDA y las librerías en versiones ya probadas juntas.
+
+**Para el examen:** si preguntan de dónde saca un framework su velocidad en la GPU, la respuesta son las librerías de CUDA (cuDNN, cuBLAS, NCCL). Si preguntan qué debe ser compatible, la respuesta es el driver con la versión de CUDA.
+
 **Un truco para ir más rápido: usar menos bits.** Un número en FP32 (Floating Point de 32 bits: número con decimales guardado en 32 bits) usa 32 bits. En FP16 (Floating Point de 16 bits: número con decimales guardado en 16 bits) usa 16. En FP8 (Floating Point de 8 bits: número con decimales guardado en 8 bits) usa 8, y en FP4 (Floating Point de 4 bits: número con decimales guardado en 4 bits) usa 4. Menos bits significa menos memoria y más velocidad, con poca pérdida de calidad.
 
 Entrenar y inferir son dos momentos distintos:
