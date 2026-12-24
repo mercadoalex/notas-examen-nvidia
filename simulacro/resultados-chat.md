@@ -14,7 +14,8 @@ Rondas hechas en el chat antes del examen. Las preguntas están en los archivos 
 | GPUs + IA | 10/10 | INF-53 a INF-57, IA-60 a IA-63 |
 | 4 | 8/10 | IA-64 a IA-68, INF-58, INF-59, OPS-41 a OPS-43 |
 | Final (general, 15) | 13/15 | INF-60 a INF-65, IA-69 a IA-74, OPS-44 a OPS-46 |
-| **Total** | **62/75 (83%)** | |
+| Último (general, 15) | 13/15 | INF-66 a INF-71, IA-75 a IA-80, OPS-47 a OPS-49 |
+| **Total** | **75/90 (83%)** | |
 
 ## Fallos y la regla para no repetirlos
 
@@ -32,6 +33,8 @@ Rondas hechas en el chat antes del examen. Las preguntas están en los archivos 
 | OPS-43 | ECC no corregible | Falla de hardware: drenar el nodo y revisar o cambiar la GPU |
 | INF-65 | NVSwitch vs ConnectX | Dentro del servidor entre GPUs: NVSwitch. Entre servidores: ConnectX. |
 | IA-73 | RAG vs fine-tuning | "Sin reentrenar" es RAG. Fine-tuning es reentrenar. |
+| OPS-47 | Device plugin vs HPA | El device plugin anuncia las GPUs. HPA escala réplicas. |
+| OPS-49 | vGPU | Software en el hipervisor, con licencia. Por hardware es MIG. |
 
 ## Por área
 

@@ -1,4 +1,4 @@
-# Conocimientos de IA (74 preguntas)
+# Conocimientos de IA (80 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · [Preguntas: infraestructura](01-infraestructura.md) · **Preguntas: IA** · [Preguntas: operaciones](03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
@@ -761,6 +761,66 @@ Un LLM responde con datos viejos sobre los productos de una tienda. La tienda no
 - D) Slurm
 
 **Respuesta: B.** TensorRT es el paso de optimización (FP8, INT8, unir capas).
+
+### IA-75
+Un equipo calcula el costo y la velocidad de su LLM. ¿En qué unidad se suelen medir?
+
+- A) En GPUs por segundo
+- B) En switches
+- C) En épocas
+- D) En tokens
+
+**Respuesta: D.** El texto entra y sale en tokens. El costo y la velocidad se miden en tokens.
+
+### IA-76
+Un equipo tiene solo 500 imágenes etiquetadas de piezas defectuosas. Quiere un buen clasificador. ¿Qué técnica le conviene?
+
+- A) Entrenar una red enorme desde cero
+- B) Transfer learning: partir de un modelo ya entrenado y ajustarlo
+- C) Quitar el conjunto de validación
+- D) Usar k-means
+
+**Respuesta: B.** Un modelo preentrenado ya sabe ver formas, así que necesita pocos datos.
+
+### IA-77
+¿Qué mecanismo permite a un transformer decidir qué palabras del texto importan para entender cada palabra?
+
+- A) Atención (attention)
+- B) Dropout
+- C) Convolución
+- D) Early stopping
+
+**Respuesta: A.** La atención pesa la importancia de cada palabra frente a las demás.
+
+### IA-78
+Un banco quiere que su asistente de IA nunca dé consejos de inversión ni hable de la competencia. ¿Qué usa?
+
+- A) TensorRT
+- B) MIG
+- C) NeMo Guardrails
+- D) DALI
+
+**Respuesta: C.** NeMo Guardrails pone reglas y límites a las respuestas de un LLM.
+
+### IA-79
+¿Qué cambia al pasar de entrenar un modelo a usarlo en inferencia?
+
+- A) Se necesitan más gradientes
+- B) La red entre nodos se vuelve más importante
+- C) Se necesita más memoria que al entrenar
+- D) No se calculan gradientes, importa la latencia, y se puede usar menos precisión (INT8, FP8)
+
+**Respuesta: D.** La inferencia solo responde. Pide rapidez y puede usar menos bits.
+
+### IA-80
+¿Por qué el aprendizaje profundo suele necesitar GPUs, y el aprendizaje automático clásico no tanto?
+
+- A) Porque el aprendizaje clásico no usa datos
+- B) Porque las redes profundas tienen millones de pesos y piden muchos más datos y cálculos
+- C) Porque las GPUs no sirven para el aprendizaje clásico
+- D) Porque el aprendizaje profundo no usa matrices
+
+**Respuesta: B.** Más pesos y más datos significan muchas más multiplicaciones de matrices. El aprendizaje clásico también puede ir en GPU con RAPIDS.
 
 <!-- fuentes -->
 ---

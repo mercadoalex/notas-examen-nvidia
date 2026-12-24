@@ -1,4 +1,4 @@
-# Infraestructura (65 preguntas)
+# Infraestructura (71 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · **Preguntas: infraestructura** · [Preguntas: IA](02-conocimientos-de-ia.md) · [Preguntas: operaciones](03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
@@ -668,6 +668,66 @@ Un clúster de IA necesita la red con menor latencia entre servidores para entre
 - D) ConnectX
 
 **Respuesta: A.** NVSwitch une las GPUs dentro del servidor. ConnectX es la tarjeta de red que une servidores entre sí.
+
+### INF-66
+Un DGX H100 usa tarjetas ConnectX-7 para la red de cómputo. ¿Qué velocidad por puerto dan?
+
+- A) 100 Gb/s (EDR)
+- B) 200 Gb/s (HDR)
+- C) 400 Gb/s (NDR)
+- D) 800 Gb/s (XDR)
+
+**Respuesta: C.** ConnectX-6 da 200, ConnectX-7 da 400 y ConnectX-8 da 800 Gb/s.
+
+### INF-67
+Un banco usa sus GPUs casi al 100% todo el año, y la ley le pide que los datos no salgan de su país. ¿Qué opción le conviene más?
+
+- A) Servidores propios (on-premises)
+- B) Nube pública en otro país
+- C) Laptops con GPU
+- D) Solo CPUs en la nube
+
+**Respuesta: A.** Con uso alto y constante, y datos que deben quedarse en el país, conviene tener los servidores propios.
+
+### INF-68
+Un rack nuevo con GPUs de mucha potencia supera lo que el aire puede enfriar. ¿Qué solución se usa?
+
+- A) Más ventiladores de oficina
+- B) Bajar el reloj de la CPU
+- C) Quitar memoria HBM
+- D) Enfriamiento líquido directo al chip
+
+**Respuesta: D.** Las GPUs de alta potencia, como las del GB200 NVL72, se enfrían con líquido.
+
+### INF-69
+¿Qué es NVIDIA Spectrum-X?
+
+- A) Una GPU para juegos
+- B) Una plataforma de Ethernet optimizada para IA, con switches Spectrum y SuperNICs
+- C) Un tipo de memoria
+- D) Un planificador de trabajos
+
+**Respuesta: B.** Spectrum-X es Ethernet afinado para IA, basado en RoCE.
+
+### INF-70
+¿Qué permite RoCE v2 que RoCE v1 no permite?
+
+- A) Usar GPUs
+- B) Funcionar sin tarjeta de red
+- C) Enrutar el tráfico entre redes, porque viaja sobre UDP/IP
+- D) Funcionar solo con InfiniBand
+
+**Respuesta: C.** RoCE v1 se queda en una sola red (capa 2). RoCE v2 cruza routers.
+
+### INF-71
+El sistema operativo de un servidor se colgó y no responde por la red de datos. Debes reiniciarlo a distancia. ¿Qué usas?
+
+- A) El BMC, por la red de gestión fuera de banda
+- B) NCCL
+- C) Triton
+- D) Un contenedor de NGC
+
+**Respuesta: A.** El BMC funciona aunque el sistema operativo esté caído, y usa su propia red.
 
 <!-- fuentes -->
 ---

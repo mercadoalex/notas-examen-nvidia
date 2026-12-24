@@ -1,4 +1,4 @@
-# Operaciones (46 preguntas)
+# Operaciones (49 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · [Preguntas: infraestructura](01-infraestructura.md) · [Preguntas: IA](02-conocimientos-de-ia.md) · **Preguntas: operaciones** · [Simulacro](../simulacro/simulacro.html)
@@ -471,6 +471,36 @@ Una empresa tiene muchas máquinas virtuales de diseño 3D, y cada una necesita 
 - D) InfiniBand
 
 **Respuesta: B.** Máquinas virtuales que comparten una GPU piden vGPU.
+
+### OPS-47
+En Kubernetes, ¿qué componente anuncia a cada nodo cuántas GPUs tiene, como el recurso `nvidia.com/gpu`?
+
+- A) El device plugin de NVIDIA
+- B) Ingress
+- C) HPA
+- D) El Service
+
+**Respuesta: A.** El device plugin anuncia las GPUs. HPA crea réplicas cuando sube la carga, no anuncia GPUs.
+
+### OPS-48
+¿Para qué sirve NVIDIA Run:ai?
+
+- A) Para optimizar modelos a INT8
+- B) Para reconocer voz
+- C) Para orquestar y repartir las GPUs entre equipos y trabajos de IA en Kubernetes
+- D) Para medir la temperatura de la sala
+
+**Respuesta: C.** Run:ai gestiona colas, cuotas y reparto de GPUs sobre Kubernetes.
+
+### OPS-49
+Una empresa quiere usar vGPU para dar GPU a sus máquinas virtuales. ¿Qué debe tener en cuenta?
+
+- A) Que vGPU funciona sin hipervisor
+- B) Que vGPU parte la GPU por hardware
+- C) Que vGPU no necesita driver
+- D) Que necesita un hipervisor compatible y una licencia de NVIDIA
+
+**Respuesta: D.** vGPU es software en el hipervisor y requiere licencia. El que parte la GPU por hardware es MIG.
 
 <!-- fuentes -->
 ---
