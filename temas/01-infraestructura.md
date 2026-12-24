@@ -14,6 +14,41 @@
 | Hopper | H100 | NVLink 900 GB/s. FP8 (Floating Point de 8 bits). |
 | Blackwell | B200 | NVLink 5 a 1.8 TB/s. FP4 (Floating Point de 4 bits). |
 
+### Familias de GPUs para centros de datos
+
+| GPU | Arquitectura | Memoria | Uso | ¿MIG? | Formato |
+|---|---|---|---|---|---|
+| T4 | Turing | 16 GB GDDR6 | Inferencia básica, bajo consumo (70 W) | No | PCIe |
+| L4 | Ada Lovelace | 24 GB GDDR6 | Inferencia eficiente y video | No | PCIe |
+| A10 | Ampere | 24 GB GDDR6 | Inferencia, gráficos, escritorios virtuales | No | PCIe |
+| A100 | Ampere | 40 GB HBM2 / 80 GB HBM2e | Entrenamiento y HPC | Sí, hasta 7 | SXM y PCIe |
+| H100 | Hopper | 80 GB HBM3 | Entrenamiento e inferencia, FP8 | Sí, hasta 7 | SXM y PCIe |
+| H200 | Hopper | 141 GB HBM3e | Modelos muy grandes | Sí | SXM |
+| B200 | Blackwell | 192 GB HBM3e | IA a gran escala, FP4 | Sí | SXM |
+
+**Cómo leer los nombres:**
+
+| Parte del nombre | Significa |
+|---|---|
+| T, A, H, B | La arquitectura: Turing, Ampere, Hopper, Blackwell |
+| L | Ada Lovelace |
+| G al inicio (GH200, GB200) | Lleva una CPU Grace junto a la GPU |
+| Número chico (4, 10) | Tarjeta pequeña y de bajo consumo, para inferencia |
+| 100 o 200 | GPU principal, con HBM y NVLink |
+
+La H200 es el mismo chip que la H100, con más memoria y más rápida. En Blackwell la regla no aplica igual: la B100 era una versión de menor consumo y la B200 es la principal. Antes existieron la P100 (Pascal) y la V100 (Volta, la primera con Tensor Cores).
+
+**Para el examen:**
+
+| Si la pregunta pide... | Piensa en... |
+|---|---|
+| Inferencia barata y de bajo consumo | T4 o L4 |
+| Entrenar modelos grandes | A100, H100, H200, B200 |
+| FP8 | Hopper (H100, H200) o más nueva |
+| FP4 | Blackwell (B200) |
+| Partir la GPU con MIG | A100, H100, H200, B200. No T4, L4 ni A10. |
+| La mayor memoria | B200, después H200 |
+
 ## Sistemas
 
 | Sistema | Qué es |
