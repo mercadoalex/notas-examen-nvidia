@@ -1,4 +1,4 @@
-# Infraestructura (71 preguntas)
+# Infraestructura (73 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · **Preguntas: infraestructura** · [Preguntas: IA](02-conocimientos-de-ia.md) · [Preguntas: operaciones](03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
@@ -728,6 +728,26 @@ El sistema operativo de un servidor se colgó y no responde por la red de datos.
 - D) Un contenedor de NGC
 
 **Respuesta: A.** El BMC funciona aunque el sistema operativo esté caído, y usa su propia red.
+
+### INF-72
+Un equipo diseña el almacenamiento para entrenar una red neuronal durante 100 épocas en un clúster de GPUs. ¿Qué patrón de acceso domina?
+
+- A) Escritura constante de muchos archivos pequeños
+- B) Lectura intensiva y repetida del dataset, con escrituras ocasionales en ráfagas para los checkpoints
+- C) Ningún acceso al disco después de la primera época
+- D) Solo escritura, porque el modelo cambia en cada paso
+
+**Respuesta: B.** En cada época se vuelve a leer todo el dataset. Lo único que se escribe en volumen son los checkpoints, de vez en cuando. Salió dos veces en el examen real.
+
+### INF-73
+Las GPUs de un entrenamiento esperan datos y el almacenamiento está al límite de lectura. Cientos de nodos leen el mismo dataset. ¿Qué mejora ayuda más?
+
+- A) Un disco más rápido para los logs
+- B) Más memoria RAM en un solo nodo
+- C) Un sistema de archivos paralelo compartido (Lustre, GPFS) y GPUDirect Storage
+- D) Escribir checkpoints con más frecuencia
+
+**Respuesta: C.** El cuello es la lectura. Un sistema de archivos paralelo reparte la lectura entre muchos servidores, y GPUDirect Storage la lleva directo a la GPU.
 
 <!-- fuentes -->
 ---

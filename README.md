@@ -14,11 +14,11 @@ Notas de estudio en español. Creadas con Kiro Crew.
 | [`temas/04-operaciones-y-monitoreo.md`](temas/04-operaciones-y-monitoreo.md) | DCGM, NVML, Nsight, Kubernetes, Slurm, MIG, vGPU |
 | [`temas/05-fundamentos-de-ia.md`](temas/05-fundamentos-de-ia.md) | Overfitting, datos, ciclo de vida, borde vs nube |
 | [`temas/06-siglas.md`](temas/06-siglas.md) | Cuadro de siglas para memorizar |
-| [`preguntas/01-infraestructura.md`](preguntas/01-infraestructura.md) | 71 preguntas (INF-01 a INF-71) |
+| [`preguntas/01-infraestructura.md`](preguntas/01-infraestructura.md) | 73 preguntas (INF-01 a INF-73) |
 | [`preguntas/02-conocimientos-de-ia.md`](preguntas/02-conocimientos-de-ia.md) | 80 preguntas (IA-01 a IA-80) |
 | [`preguntas/03-operaciones.md`](preguntas/03-operaciones.md) | 49 preguntas (OPS-01 a OPS-49) |
 
-Progreso: 200 preguntas (71 infraestructura, 80 conocimientos de IA, 49 operaciones). Incluye las 89 preguntas de los simulacros hechos en el chat.
+Progreso: 202 preguntas (73 infraestructura, 80 conocimientos de IA, 49 operaciones). Incluye las 89 preguntas de los simulacros hechos en el chat.
 
 Simulacro con tiempo: abre `simulacro/simulacro.html` en el navegador. Lo genera `simulacro/generar_simulacro.py` a partir de los archivos de `preguntas/`.
 
@@ -62,7 +62,7 @@ Anotados por quien lo presentó el 2026-12-16.
 | Clara (salud) | Repasar |
 | Magnum IO | Repasar |
 | DPU (para qué sirve) | Repasar |
-| Permisos de lectura y escritura en entrenamiento | Repasar |
+| Lectura o escritura al entrenar (salió dos veces) | Repasar: es sobre todo lectura |
 | Slurm vs Kubernetes | Una sola pregunta |
 
 <!-- fuentes -->

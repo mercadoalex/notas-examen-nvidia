@@ -177,13 +177,40 @@ No son lo mismo: **el operador instala al device plugin.**
 
 Pueden usarse juntos. Salió solo una pregunta.
 
-## Permisos de lectura y escritura
+## Lectura o escritura: el patrón de acceso al entrenar
 
-| Qué | Patrón |
+> **Esta pregunta salió dos veces en el examen real.** La respuesta: entrenar una red neuronal es sobre todo **lectura (read access, read-intensive)**.
+
+**Por qué:** en cada época, el modelo vuelve a leer **todo** el dataset. Con 100 épocas, lee los mismos datos 100 veces. Cada GPU pide datos sin parar y en orden mezclado (acceso aleatorio). La escritura es poca y llega en golpes.
+
+| Qué pasa al entrenar | Tipo de acceso | Cuánto |
+|---|---|---|
+| Leer el dataset en cada época | **Lectura** | **Muchísimo**, todo el tiempo |
+| Guardar checkpoints | Escritura | Archivos grandes, de vez en cuando (en ráfagas) |
+| Escribir logs y métricas | Escritura | Muy poco |
+| Reanudar tras un fallo | Lectura | Una lectura grande del checkpoint |
+
+**Regla corta:** el entrenamiento **lee mucho y escribe poco**. El almacenamiento debe dar **mucho rendimiento de lectura**, y también aguantar las ráfagas de escritura de los checkpoints.
+
+**Cómo cambia en cada paso del flujo de IA:**
+
+| Paso | Acceso dominante |
 |---|---|
-| Datos de entrenamiento | Lectura. Mucha y frecuente. |
-| Checkpoints | Escritura en ráfagas |
-| Reanudar | Lectura grande del checkpoint |
+| Preparar datos | Lectura y escritura (lee lo crudo, escribe lo limpio) |
+| **Entrenar** | **Lectura** |
+| Guardar checkpoints | Escritura en ráfagas |
+| Inferencia | Lectura del modelo al arrancar; después casi todo es cálculo |
+
+**Si la pregunta dice:**
+
+| Frase | Respuesta |
+|---|---|
+| "¿Qué patrón de I/O tiene el entrenamiento?" | Mucha lectura (read-intensive) |
+| "Las GPUs esperan datos del disco" | Mejorar la lectura: almacenamiento paralelo, GPUDirect Storage, DALI |
+| "Muchos nodos leen el mismo dataset" | Sistema de archivos paralelo compartido (Lustre, GPFS) |
+| "Hay pausas al guardar el modelo" | Mejorar la escritura de los checkpoints |
+
+**Modos de acceso de los volúmenes en Kubernetes** (otro sentido de "read" y "write"): el dataset suele montarse en ROX o RWX, y los checkpoints compartidos en RWX.
 
 | Modo en Kubernetes | Significado |
 |---|---|
