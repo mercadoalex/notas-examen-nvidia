@@ -1,4 +1,4 @@
-# Operaciones (43 preguntas)
+# Operaciones (46 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · [Preguntas: infraestructura](01-infraestructura.md) · [Preguntas: IA](02-conocimientos-de-ia.md) · **Preguntas: operaciones** · [Simulacro](../simulacro/simulacro.html)
@@ -441,6 +441,36 @@ Un nodo con 8 A100 tiene la GPU 3 con errores ECC no corregibles. ¿Qué haces?
 - D) Drenar el nodo, mover los trabajos y revisar o reemplazar esa GPU
 
 **Respuesta: D.** Un ECC no corregible es falla de hardware.
+
+### OPS-44
+Un administrador quiere ver el uso, la temperatura y los errores de las GPUs de todo el clúster, con alertas. ¿Qué herramienta es la base?
+
+- A) TensorRT
+- B) NIM
+- C) cuDNN
+- D) DCGM
+
+**Respuesta: D.** DCGM vigila la salud y las métricas de las GPUs en el clúster.
+
+### OPS-45
+Un equipo de investigación lanza trabajos de entrenamiento por lotes en un clúster HPC dedicado, y quiere ponerlos en cola. ¿Qué usa?
+
+- A) Slurm
+- B) Ingress
+- C) Riva
+- D) TensorRT
+
+**Respuesta: A.** Slurm planifica trabajos por lotes en HPC.
+
+### OPS-46
+Una empresa tiene muchas máquinas virtuales de diseño 3D, y cada una necesita una parte de una GPU. ¿Qué tecnología usa?
+
+- A) NVLink
+- B) vGPU
+- C) SHARP
+- D) InfiniBand
+
+**Respuesta: B.** Máquinas virtuales que comparten una GPU piden vGPU.
 
 <!-- fuentes -->
 ---

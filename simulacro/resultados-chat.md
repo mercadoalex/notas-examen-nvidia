@@ -13,7 +13,8 @@ Rondas hechas en el chat antes del examen. Las preguntas están en los archivos 
 | Frameworks y CUDA | 4/5 | IA-56 a IA-59, OPS-40 |
 | GPUs + IA | 10/10 | INF-53 a INF-57, IA-60 a IA-63 |
 | 4 | 8/10 | IA-64 a IA-68, INF-58, INF-59, OPS-41 a OPS-43 |
-| **Total** | **49/60 (82%)** | |
+| Final (general, 15) | 13/15 | INF-60 a INF-65, IA-69 a IA-74, OPS-44 a OPS-46 |
+| **Total** | **62/75 (83%)** | |
 
 ## Fallos y la regla para no repetirlos
 
@@ -29,6 +30,8 @@ Rondas hechas en el chat antes del examen. Las preguntas están en los archivos 
 | IA-58 | Comunicación entre GPUs | NCCL. cuBLAS y cuDNN trabajan dentro de una GPU. |
 | IA-66 | Tasa de aprendizaje | Pérdida que salta: bajar la tasa. Pérdida muy lenta: subirla. |
 | OPS-43 | ECC no corregible | Falla de hardware: drenar el nodo y revisar o cambiar la GPU |
+| INF-65 | NVSwitch vs ConnectX | Dentro del servidor entre GPUs: NVSwitch. Entre servidores: ConnectX. |
+| IA-73 | RAG vs fine-tuning | "Sin reentrenar" es RAG. Fine-tuning es reentrenar. |
 
 ## Por área
 

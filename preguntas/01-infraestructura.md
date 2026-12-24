@@ -1,4 +1,4 @@
-# Infraestructura (59 preguntas)
+# Infraestructura (65 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · **Preguntas: infraestructura** · [Preguntas: IA](02-conocimientos-de-ia.md) · [Preguntas: operaciones](03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
@@ -608,6 +608,66 @@ Un equipo elige GPU para entrenar un modelo de 70 mil millones de parámetros. D
 - D) Tiene memoria HBM con mucho más ancho de banda y capacidad
 
 **Respuesta: D.** Entrenar modelos grandes pide HBM. La L4 usa GDDR6 y es para inferencia.
+
+### INF-60
+Una empresa compara nube y servidores propios para IA. Tiene picos de uso cortos e impredecibles, y poco capital para comprar equipo. ¿Qué le conviene más?
+
+- A) La nube, por su escala bajo demanda y pago por uso
+- B) Comprar un SuperPOD
+- C) Servidores propios sin red
+- D) Solo CPUs
+
+**Respuesta: A.** La nube cobra por uso y crece en minutos. Los servidores propios convienen con uso alto y constante.
+
+### INF-61
+¿Qué tecnología de NVIDIA une la tarjeta de red con la memoria de la GPU, sin pasar por la CPU?
+
+- A) NVSwitch
+- B) MIG
+- C) TensorRT
+- D) GPUDirect RDMA
+
+**Respuesta: D.** La tarjeta de red lee y escribe la memoria de la GPU directo.
+
+### INF-62
+Un centro de datos quiere medir su eficiencia energética. ¿Qué métrica usa, y qué valor es mejor?
+
+- A) TDP, mientras más alto mejor
+- B) PUE, mientras más cerca de 1 mejor
+- C) FP8, mientras más bajo mejor
+- D) NDR, mientras más alto mejor
+
+**Respuesta: B.** PUE es la energía total entre la que usan los equipos. 1 sería perfecto.
+
+### INF-63
+¿Qué hace una DPU BlueField en un servidor de IA?
+
+- A) Entrena el modelo
+- B) Reemplaza a la GPU
+- C) Se encarga de red, seguridad y almacenamiento, y deja libre a la CPU
+- D) Optimiza el modelo a INT8
+
+**Respuesta: C.** La DPU descarga esas tareas de la CPU.
+
+### INF-64
+Un clúster de IA necesita la red con menor latencia entre servidores para entrenar modelos grandes. ¿Qué opción es la típica?
+
+- A) Wi-Fi 6
+- B) Ethernet de 1 GbE
+- C) USB
+- D) InfiniBand
+
+**Respuesta: D.** InfiniBand da baja latencia, RDMA y una red sin pérdida.
+
+### INF-65
+¿Qué componente de un DGX une sus 8 GPUs todas con todas a máxima velocidad?
+
+- A) NVSwitch
+- B) BMC
+- C) PCIe Gen3
+- D) ConnectX
+
+**Respuesta: A.** NVSwitch une las GPUs dentro del servidor. ConnectX es la tarjeta de red que une servidores entre sí.
 
 <!-- fuentes -->
 ---

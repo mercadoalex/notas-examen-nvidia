@@ -1,4 +1,4 @@
-# Conocimientos de IA (68 preguntas)
+# Conocimientos de IA (74 preguntas)
 
 <!-- nav -->
 [Inicio](../README.md) · [Historia](../temas/00-la-historia-completa.md) · [Resumen](../temas/07-resumen-una-pagina.md) · [Infraestructura](../temas/01-infraestructura.md) · [Redes y datos](../temas/02-redes-y-datos.md) · [Software](../temas/03-software-nvidia.md) · [Operaciones](../temas/04-operaciones-y-monitoreo.md) · [IA](../temas/05-fundamentos-de-ia.md) · [Siglas](../temas/06-siglas.md) · [Preguntas: infraestructura](01-infraestructura.md) · **Preguntas: IA** · [Preguntas: operaciones](03-operaciones.md) · [Simulacro](../simulacro/simulacro.html)
@@ -701,6 +701,66 @@ Un servicio de Triton recibe muchas peticiones pequeñas y la GPU está al 30%. 
 - D) Solo funciona en la CPU
 
 **Respuesta: B.** Hay otros modelos (árboles, regresión, k-means), y las redes corren sobre todo en GPU.
+
+### IA-69
+Un equipo compara CPU y GPU para entrenar una red neuronal. ¿Por qué gana la GPU?
+
+- A) Tiene núcleos más potentes, uno por uno
+- B) Tiene miles de núcleos que hacen multiplicaciones de matrices en paralelo
+- C) Tiene más memoria RAM del sistema
+- D) No necesita driver
+
+**Respuesta: B.** Las cuentas de una red neuronal son independientes y se hacen a la vez.
+
+### IA-70
+¿Cuál es el orden correcto del flujo de trabajo de IA?
+
+- A) Entrenar, preparar datos, desplegar, optimizar
+- B) Optimizar, entrenar, preparar datos, desplegar
+- C) Preparar datos, entrenar, optimizar, inferir y desplegar
+- D) Desplegar, entrenar, optimizar, preparar datos
+
+**Respuesta: C.** Después se monitorea, y se vuelve al inicio si hay deriva de datos.
+
+### IA-71
+¿Cuál es la diferencia entre IA, aprendizaje automático y aprendizaje profundo?
+
+- A) Son lo mismo
+- B) El aprendizaje profundo es un tipo de aprendizaje automático, que es un tipo de IA
+- C) La IA es un tipo de aprendizaje profundo
+- D) El aprendizaje automático no usa datos
+
+**Respuesta: B.** Son círculos uno dentro del otro.
+
+### IA-72
+¿Qué factor explica más el avance rápido de la IA en los últimos años?
+
+- A) Menos datos disponibles
+- B) Computadoras más lentas
+- C) Más datos, GPUs mucho más potentes y mejores algoritmos como los transformers
+- D) El fin de las redes neuronales
+
+**Respuesta: C.** Datos, cómputo y algoritmos crecieron juntos.
+
+### IA-73
+Un LLM responde con datos viejos sobre los productos de una tienda. La tienda no quiere reentrenar. ¿Qué técnica usa?
+
+- A) RAG
+- B) Fine-tuning cada hora
+- C) Subir la temperatura
+- D) Data parallelism
+
+**Respuesta: A.** "No quiere reentrenar" descarta el fine-tuning. RAG trae los datos al momento.
+
+### IA-74
+¿Qué herramienta de NVIDIA hace más pequeño y más rápido un modelo ya entrenado, antes de desplegarlo?
+
+- A) NCCL
+- B) TensorRT
+- C) DCGM
+- D) Slurm
+
+**Respuesta: B.** TensorRT es el paso de optimización (FP8, INT8, unir capas).
 
 <!-- fuentes -->
 ---

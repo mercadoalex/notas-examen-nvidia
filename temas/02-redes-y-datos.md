@@ -29,6 +29,34 @@ Un equipo lee o escribe la memoria de otro sin usar la CPU de ninguno. Baja la l
 
 InfiniBand es sin pérdida de fábrica (control de flujo por créditos).
 
+### ConnectX: la tarjeta de red
+
+**ConnectX** es la familia de **tarjetas de red** (NIC) de NVIDIA. Viene de Mellanox, empresa que NVIDIA compró. En InfiniBand se le llama **HCA** (Host Channel Adapter). Es la puerta por donde un servidor habla con **otros servidores**.
+
+| Punto | Detalle |
+|---|---|
+| Redes | InfiniBand y Ethernet. Muchos modelos hacen las dos (se elige por puerto). |
+| RDMA | En hardware: RDMA sobre InfiniBand y RoCE sobre Ethernet |
+| GPUDirect RDMA | La tarjeta lee y escribe la memoria de la GPU sin pasar por la CPU |
+| En un DGX H100 | 8 tarjetas ConnectX-7, una por GPU, para la red de cómputo entre servidores |
+
+| Generación | Velocidad por puerto |
+|---|---|
+| ConnectX-6 | 200 Gb/s (HDR) |
+| ConnectX-7 | 400 Gb/s (NDR) |
+| ConnectX-8 SuperNIC | 800 Gb/s (XDR) |
+
+**No la confundas:**
+
+| Pieza | Qué es | Une |
+|---|---|---|
+| NVLink y NVSwitch | Enlace entre GPUs | GPU con GPU, **dentro** del servidor |
+| **ConnectX** | Tarjeta de red | Servidor con servidor, **fuera** del servidor |
+| BlueField (DPU) | Una ConnectX más núcleos Arm propios | Lo mismo que ConnectX, y además se encarga de red, seguridad y almacenamiento para liberar a la CPU |
+| SuperNIC | Tarjeta ConnectX o BlueField afinada para Spectrum-X | Ethernet para IA |
+
+**Para el examen:** "dentro del servidor, entre GPUs" es NVSwitch. "Entre servidores" es ConnectX con InfiniBand o RoCE. "Liberar a la CPU de red y seguridad" es BlueField.
+
 ### OpenSM: el Subnet Manager
 
 **OpenSM** es el **Subnet Manager** gratuito y de código abierto para InfiniBand. Toda red InfiniBand necesita un Subnet Manager funcionando en algún lugar, y OpenSM es el más común.
