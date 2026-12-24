@@ -21,10 +21,39 @@
 | T4 | Turing | 16 GB GDDR6 | Inferencia básica, bajo consumo (70 W) | No | PCIe |
 | L4 | Ada Lovelace | 24 GB GDDR6 | Inferencia eficiente y video | No | PCIe |
 | A10 | Ampere | 24 GB GDDR6 | Inferencia, gráficos, escritorios virtuales | No | PCIe |
+| L40S | Ada Lovelace | 48 GB GDDR6 | Gráficos, renderizado e IA a la vez (Omniverse, servidores OVX) | No | PCIe |
 | A100 | Ampere | 40 GB HBM2 / 80 GB HBM2e | Entrenamiento y HPC | Sí, hasta 7 | SXM y PCIe |
 | H100 | Hopper | 80 GB HBM3 | Entrenamiento e inferencia, FP8 | Sí, hasta 7 | SXM y PCIe |
 | H200 | Hopper | 141 GB HBM3e | Modelos muy grandes | Sí | SXM |
 | B200 | Blackwell | 192 GB HBM3e | IA a gran escala, FP4 | Sí | SXM |
+
+**Caso de uso: colaboración 3D en tiempo real y renderizado**
+
+Una empresa usa colaboración 3D en tiempo real y renderiza escenas. ¿Qué GPU se recomienda? La **L40S**, o una **RTX profesional** si el trabajo se hace en estaciones de escritorio.
+
+**Por qué:** el renderizado y la colaboración 3D necesitan **RT Cores** (ray tracing: luz y sombras realistas). La plataforma de NVIDIA para eso es **Omniverse**. Las GPUs de entrenamiento, como la H100, no tienen RT Cores y no están hechas para gráficos.
+
+| Dónde trabaja el equipo | GPU recomendada | Por qué |
+|---|---|---|
+| Servidores en el centro de datos | **L40S** (o L40) | Ada Lovelace, RT Cores y Tensor Cores, 48 GB. Sirve para gráficos e IA a la vez. NVIDIA la usa en sus servidores **OVX** para Omniverse. |
+| Estaciones de trabajo en el escritorio | RTX profesional (RTX 6000 Ada, RTX PRO 6000 Blackwell) | Renderizado y diseño 3D en el equipo de cada persona |
+| Máquinas virtuales para cada diseñador | L40S, L4 o A10, con **vWS** (RTX Virtual Workstation) | Comparte la GPU entre VMs con aceleración gráfica |
+
+| No se recomienda | Por qué |
+|---|---|
+| H100, H200, B200 | Son para entrenar e inferir. No tienen RT Cores. |
+| T4 | Es vieja (Turing) y chica para renderizar en serio |
+
+**Para el examen:**
+
+| Si la pregunta dice... | Respuesta |
+|---|---|
+| Colaboración 3D en tiempo real, gemelos digitales | Omniverse + L40S (servidores OVX) |
+| Renderizado, ray tracing, visualización | GPUs con RT Cores: L40S o RTX |
+| Diseñadores en máquinas virtuales | vWS sobre L40S, L4 o A10 |
+| Entrenar modelos grandes | H100, H200, B200 (no L40S) |
+
+**Regla corta:** para gráficos más IA, la respuesta es L40S. Para entrenar, H100 o B200.
 
 **GDDR vs HBM: los dos tipos de memoria de una GPU**
 
