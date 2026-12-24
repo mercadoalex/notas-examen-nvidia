@@ -115,6 +115,60 @@ Spectrum-X: Ethernet optimizado para IA (switches Spectrum-4 + BlueField-3 / Sup
 | Base | Red propia | Ethernet |
 | Sin pérdida | De fábrica | Hay que configurar PFC y ECN |
 
+## Las redes de un clúster de IA: ¿cuándo Ethernet y cuándo InfiniBand?
+
+Un clúster de IA **no tiene una sola red, tiene varias.** InfiniBand casi siempre se usa solo en una de ellas.
+
+| Red | Para qué | Qué se usa |
+|---|---|---|
+| **Red de cómputo** (GPU con GPU, entre servidores) | El all-reduce del entrenamiento | **InfiniBand**, o **Ethernet con RoCE** (Spectrum-X) |
+| **Red de almacenamiento** | Leer los datos y guardar checkpoints | Muchas veces **Ethernet** (también puede ser InfiniBand) |
+| **Red de entrada** (front-end) | Usuarios y apps que llegan a la inferencia, acceso a internet | **Ethernet** |
+| **Red de gestión** (in-band) | Administrar los servidores: SSH, actualizaciones, monitoreo | **Ethernet** |
+| **Red fuera de banda** (out-of-band) | El BMC, para encender y apagar a distancia | **Ethernet** de baja velocidad |
+
+Ethernet **siempre** está. La decisión real es solo para la **red de cómputo**.
+
+**RDMA en cada red:**
+
+| Red | ¿RDMA? | Cómo |
+|---|---|---|
+| InfiniBand | Sí, de fábrica | Nació con RDMA |
+| Ethernet normal | No | Usa TCP/IP, que pasa por la CPU |
+| Ethernet con RoCE | Sí | RDMA montado sobre Ethernet. Pide PFC y ECN. |
+
+**Cuándo elegir Ethernet (RoCE o Spectrum-X) para la red de cómputo:**
+
+| Caso | Por qué Ethernet |
+|---|---|
+| La empresa ya usa Ethernet en todo su centro de datos | Mismo equipo, mismas herramientas, mismo personal |
+| Nube con muchos clientes (multi-tenant) | Aísla bien a cada cliente y se integra con el resto de la nube |
+| Inferencia a gran escala | Las peticiones llegan por Ethernet, y no pide la latencia extrema del entrenamiento |
+| Unir con otras redes | RoCE v2 se puede enrutar y conecta fácil con el resto de la empresa |
+| Costo y proveedores | Más marcas para elegir y menos dependencia de un solo proveedor |
+| "Fábricas de IA" en Ethernet | Spectrum-X está hecho para entrenar en Ethernet con rendimiento cercano a InfiniBand |
+
+**Cuándo elegir InfiniBand:**
+
+| Caso | Por qué InfiniBand |
+|---|---|
+| Entrenar modelos muy grandes, con miles de GPUs | La menor latencia y una red sin pérdida, de fábrica |
+| Supercómputo (HPC) | Es el estándar ahí |
+| DGX SuperPOD de referencia | Es la red de cómputo del diseño de NVIDIA |
+| No quieres afinar PFC y ECN | InfiniBand no los necesita |
+
+**Para el examen:**
+
+| Si la pregunta dice... | Respuesta |
+|---|---|
+| "Ya tienen Ethernet y no quieren comprar InfiniBand, pero necesitan RDMA" | RoCE o Spectrum-X, con PFC y ECN |
+| "Proveedor de nube con muchos clientes" | Ethernet, Spectrum-X |
+| "Máximo rendimiento para entrenar un modelo enorme" | InfiniBand |
+| "Usuarios que acceden al servicio de inferencia" | Ethernet (red de entrada) |
+| "Administrar los servidores a distancia, aunque el sistema operativo falle" | Ethernet fuera de banda, con BMC |
+
+**Regla corta:** RDMA es la técnica. InfiniBand la trae de fábrica; RoCE la pone sobre Ethernet. Ethernet está en todas las redes del clúster; para la red de cómputo, InfiniBand da el máximo rendimiento, y Ethernet con RoCE o Spectrum-X se elige cuando ya tienes Ethernet, eres una nube con muchos clientes o quieres más opciones de proveedor.
+
 ## GPUDirect
 
 ![GPUDirect: el dato salta la CPU](../infografias/gpudirect.png)

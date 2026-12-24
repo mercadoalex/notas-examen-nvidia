@@ -161,6 +161,8 @@ La regla corta: **la GPU es un chip real. Se puede partir en pedazos (MIG, vGPU)
 
 NVIDIA también ofrece **Spectrum-X**, que es Ethernet ya afinado para IA.
 
+**Ojo: un clúster tiene varias redes, no una.** Está la red de cómputo (entre GPUs de distintos servidores), la de almacenamiento, la de entrada para los usuarios, la de gestión y la fuera de banda para el BMC. Ethernet está en casi todas. La decisión entre InfiniBand y Ethernet con RoCE es sobre todo para la red de cómputo. Detalles en `02-redes-y-datos.md`.
+
 **Piezas de InfiniBand que debes conocer:**
 - **ConnectX**: la tarjeta de red del servidor.
 - **Quantum**: los switches.
