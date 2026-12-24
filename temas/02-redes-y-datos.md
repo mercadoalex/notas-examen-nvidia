@@ -31,6 +31,8 @@ InfiniBand es sin pérdida de fábrica (control de flujo por créditos).
 
 ### ConnectX: la tarjeta de red
 
+![ConnectX: la tarjeta de red de NVIDIA. Generaciones 6, 7 y 8 con 200, 400 y 800 Gb/s](../infografias/connectX_nvidia.png)
+
 **ConnectX** es la familia de **tarjetas de red** (NIC) de NVIDIA. Viene de Mellanox, empresa que NVIDIA compró. En InfiniBand se le llama **HCA** (Host Channel Adapter). Es la puerta por donde un servidor habla con **otros servidores**.
 
 | Punto | Detalle |
