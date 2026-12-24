@@ -20,6 +20,30 @@ Cada concepto del examen es la respuesta a un problema de esa historia. Si entie
 
 ---
 
+## El flujo de trabajo de IA en 4 pasos
+
+Todo proyecto de IA pasa por los mismos cuatro pasos. NVIDIA tiene herramientas para cada uno, y el examen pregunta mucho cuál va en qué paso.
+
+| Paso | Qué se hace | Herramientas de NVIDIA |
+|---|---|---|
+| **1. Preparar los datos** (data processing) | Limpiar, transformar, aumentar y preparar los datos crudos para que sirvan para entrenar | RAPIDS (cuDF para tablas), DALI (imágenes y video), NeMo Curator (texto para LLMs) |
+| **2. Entrenar el modelo** (training) | Darle los datos preparados para que aprenda patrones y comportamientos | PyTorch o TensorFlow sobre CUDA, cuDNN y NCCL; NeMo; servidores DGX |
+| **3. Optimizar el modelo** (optimization) | Afinar y comprimir el modelo entrenado para que sea más chico y rápido | TensorRT y TensorRT-LLM: cuantización (FP8, INT8, FP4), unir capas, poda (pruning), destilación |
+| **4. Inferir y desplegar** (inference / deployment) | Correr el modelo optimizado en producción para predecir sobre datos nuevos | Triton Inference Server, NIM, Kubernetes |
+
+Después del paso 4 viene un paso que no se debe olvidar: **monitorear** (con DCGM para el sistema, y con pruebas de calidad para el modelo). Si los datos reales cambian (deriva de datos), se vuelve al paso 1 y se reentrena. Por eso se habla de un **ciclo**, no de una línea.
+
+| Paso | Qué hardware pesa más |
+|---|---|
+| Preparar los datos | Almacenamiento rápido, CPU y GPU |
+| Entrenar | Muchas GPUs, NVLink, InfiniBand |
+| Optimizar | Una GPU |
+| Inferir | GPUs en el centro de datos, la nube o el borde (Jetson, DRIVE) |
+
+Los capítulos que siguen recorren estos pasos: el hardware que hace falta (capítulos 1 a 6), cómo entrenar bien (capítulo 7), cómo optimizar y desplegar (capítulo 8) y cómo vigilar (capítulo 9).
+
+---
+
 ## El ejemplo que vamos a seguir
 
 Una tienda en línea quiere un **asistente de IA**. Debe responder preguntas de clientes con información de la tienda. Veamos qué necesita, paso a paso.

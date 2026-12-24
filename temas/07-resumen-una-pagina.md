@@ -6,6 +6,14 @@
 
 Pesos del examen (confirmar en la página oficial): Conocimientos de IA 38%, Infraestructura 40%, Operaciones 22%.
 
+## Flujo de trabajo de IA
+
+| 1. Preparar datos | 2. Entrenar | 3. Optimizar | 4. Inferir y desplegar |
+|---|---|---|---|
+| RAPIDS, DALI, NeMo Curator | PyTorch, CUDA, NCCL, NeMo, DGX | TensorRT, TensorRT-LLM, cuantización | Triton, NIM, Kubernetes |
+
+Después: monitorear (DCGM) y reentrenar si hay deriva de datos.
+
 ## El hilo en una línea
 
 Una IA necesita mucho cálculo (GPU). Se juntan GPUs en un servidor (NVLink), servidores en un clúster (InfiniBand (red de alto rendimiento y baja latencia para clústeres) o RoCE (RDMA over Converged Ethernet: RDMA sobre una red Ethernet)), se les da datos sin esperas (GPUDirect), se comparte el clúster (MIG (Multi-Instance GPU), Slurm (planificador que reparte trabajos por lotes en un clúster), Kubernetes (sistema que organiza y reparte contenedores en muchos servidores)), se entrena bien, se sirve el modelo (TensorRT (herramienta que optimiza modelos para que corran más rápido en la GPU), Triton (Triton Inference Server: servidor que sirve modelos en producción)) y se vigila (DCGM).
