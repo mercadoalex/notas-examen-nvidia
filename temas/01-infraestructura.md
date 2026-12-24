@@ -26,6 +26,29 @@
 | H200 | Hopper | 141 GB HBM3e | Modelos muy grandes | Sí | SXM |
 | B200 | Blackwell | 192 GB HBM3e | IA a gran escala, FP4 | Sí | SXM |
 
+**GDDR vs HBM: los dos tipos de memoria de una GPU**
+
+**GDDR** (Graphics Double Data Rate) es memoria en chips separados, puestos **alrededor** de la GPU en la placa. **HBM** (High Bandwidth Memory) son chips **apilados** uno sobre otro, pegados a la GPU dentro del mismo paquete.
+
+| | GDDR | HBM |
+|---|---|---|
+| Dónde está | Chips separados alrededor de la GPU, en la placa | Chips apilados junto a la GPU, en el mismo paquete |
+| Conexión | Pocos cables muy rápidos | Miles de cables, uno al lado del otro |
+| Ancho de banda | Alto (~0.3 a 1.8 TB/s) | Muy alto (~2 a 8 TB/s) |
+| Capacidad | 16 a 48 GB, por lo general | 80 a 192 GB |
+| Costo | Más barata | Mucho más cara |
+| Se usa en | T4, L4, A10, L40S, RTX, GeForce | A100, H100, H200, B200 |
+| Versiones | GDDR6, GDDR6X, GDDR7 | HBM2, HBM2e, HBM3, HBM3e |
+
+| La imagen | La parte real |
+|---|---|
+| Un cocinero con alacenas repartidas por la cocina, y pocos ayudantes muy rápidos que traen las cosas | GDDR |
+| Un cocinero con una alacena enorme pegada a la mesa, con miles de puertas abiertas a la vez | HBM |
+
+**Por qué importa en IA:** entrenar modelos grandes mueve muchísimos datos entre la memoria y los núcleos, todo el tiempo. El ancho de banda y la capacidad de HBM dejan que la GPU no espere. Por eso las GPUs de entrenamiento usan HBM. GDDR alcanza para inferencia de modelos chicos o medianos, gráficos y video, a menor costo.
+
+**Para el examen:** "inferencia barata y de bajo consumo" apunta a GPUs con GDDR (T4, L4). "Entrenar modelos grandes" o "mucha memoria" apunta a GPUs con HBM (H100, H200, B200).
+
 **Cómo leer los nombres:**
 
 | Parte del nombre | Significa |
