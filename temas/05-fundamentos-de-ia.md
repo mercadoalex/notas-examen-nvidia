@@ -16,6 +16,56 @@
 | Meta | Terminar rápido | Baja latencia |
 | Si falla | Checkpoint | Réplicas |
 
+## El gradiente: cómo aprende un modelo
+
+**La idea en una frase:** el gradiente le dice a cada peso del modelo hacia dónde moverse, y cuánto, para que baje el error.
+
+**Una imagen: bajar un cerro con niebla.** Quieres llegar al valle y no ves el camino. Solo sientes con los pies hacia dónde baja el piso.
+
+| La imagen | La parte real |
+|---|---|
+| Tu posición en el cerro | Los valores actuales de los pesos |
+| La altura | El error (la pérdida, o loss) |
+| La inclinación que sientes con los pies | **El gradiente** |
+| Dar un paso cuesta abajo | **Descenso del gradiente**: ajustar los pesos |
+| El largo de tu paso | **Tasa de aprendizaje** (learning rate) |
+| Llegar al valle | El modelo ya aprendió: error mínimo |
+
+**Un ejemplo con números.** Un modelo con un solo peso `w` hace la cuenta: predicción = `w × x`. El dato es `x = 2` y la respuesta correcta es `10`, así que el `w` ideal es 5. El modelo no lo sabe. Empieza con `w = 1` y usa una tasa de aprendizaje de 0.05.
+
+| Paso | w | Predicción | Error | Gradiente | Qué dice |
+|---|---|---|---|---|---|
+| 1 | 1.00 | 2.0 | 64.0 | -32.0 | Negativo: sube w |
+| 2 | 2.60 | 5.2 | 23.0 | -19.2 | Sigue subiendo, pero menos |
+| 3 | 3.56 | 7.1 | 8.3 | -11.5 | Ya casi |
+| ... | → 5.00 | → 10.0 | → 0 | → 0 | Gradiente 0: llegó |
+
+La regla de cada paso es: **peso nuevo = peso − tasa de aprendizaje × gradiente.**
+
+- El **signo** del gradiente da la dirección: negativo es subir el peso, positivo es bajarlo.
+- El **tamaño** del gradiente dice qué tan lejos estás: grande es lejos, chico es cerca.
+
+**En un modelo real** hay miles de millones de pesos. El gradiente es una lista con un número por cada peso.
+
+| Término | Qué es |
+|---|---|
+| Gradiente | Cuánto y hacia dónde mover cada peso |
+| Backpropagation | El método que calcula los gradientes de todos los pesos, de la última capa a la primera |
+| Descenso del gradiente | Mover los pesos un poco en contra del gradiente, y repetir millones de veces |
+| Tasa de aprendizaje | El tamaño del paso |
+
+**Por qué sale en el examen:**
+
+| Dónde aparece | Qué pasa con el gradiente |
+|---|---|
+| Tasa de aprendizaje muy alta | Los pasos son tan largos que te pasas del valle. El error sube y baja sin parar. |
+| Tasa muy baja | Pasos diminutos. Aprende muy lento. |
+| Data parallelism y all-reduce | Cada GPU calcula sus gradientes con su parte de los datos. El all-reduce promedia los gradientes de todas, y todas dan el mismo paso. |
+| Memoria al entrenar | Entrenar guarda los gradientes de cada peso. Por eso necesita más memoria que inferir. |
+| Inferencia | No hay gradientes. El modelo ya no aprende, solo responde. |
+
+Lo corto: **el gradiente es la pendiente del error. Entrenar es bajar esa pendiente, paso a paso.**
+
 ## Overfitting y underfitting
 
 ![Overfitting: cuándo parar](../infografias/overfitting.png)

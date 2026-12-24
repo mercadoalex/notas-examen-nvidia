@@ -267,6 +267,8 @@ recolectar y preparar datos → entrenar → evaluar → desplegar → monitorea
 | Validación (~15%) | Vigilas mientras entrena y ajustas decisiones |
 | Prueba (~15%) | La nota final, una sola vez |
 
+**¿Cómo aprende el modelo, por dentro?** Con el **gradiente**. Es la pendiente del error: le dice a cada peso hacia dónde moverse, y cuánto, para que el error baje. Entrenar es dar millones de pasitos cuesta abajo (descenso del gradiente). El largo de cada paso es la **tasa de aprendizaje**: si es muy grande, el error rebota sin bajar; si es muy chica, aprende lentísimo. En data parallelism, el all-reduce promedia los gradientes de todas las GPUs. La explicación completa, con un ejemplo con números, está en `05-fundamentos-de-ia.md`.
+
 **El gran peligro es memorizar (overfitting).** Se ve así:
 
 | Caso | Error en entrenamiento | Error en validación |
