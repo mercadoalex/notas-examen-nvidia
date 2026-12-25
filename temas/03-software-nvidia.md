@@ -74,6 +74,22 @@ Cuidado con dos cosas:
 
 Es poco probable que Mojo salga en el examen Associate. Lo importante es saber que **CUDA es propio de NVIDIA y que OpenCL es el estándar abierto**.
 
+### Consejo profesional: qué aprender primero (no es del examen)
+
+> Esto **no viene en el examen**. Es una orientación de carrera, con un orden aproximado basado en uso y empleo. No es una medición exacta: antes de decidir, cuenta cuántas ofertas reales piden cada tecnología.
+
+| # | Tecnología | Uso en IA | Empleo |
+|---|---|---|---|
+| 1 | CUDA | Dominante | Muchísimo |
+| 2 | PyTorch / TensorFlow (corren sobre CUDA) | Casi todo el trabajo de IA | Muchísimo |
+| 3 | HIP / ROCm (AMD) | Segundo lugar, creciendo | Poco, pero crece |
+| 4 | Triton (lenguaje de OpenAI) | Nicho: kernels de GPU | Poco, muy especializado |
+| 5 | SYCL / oneAPI (Intel) | Nicho: HPC | Muy poco |
+| 6 | OpenCL | Cayó en IA | Muy poco |
+| 7 | Mojo / MAX | Nuevo, sin cuota todavía | Casi nada |
+
+**Ruta sugerida:** Python y PyTorch, luego CUDA, luego TensorRT, Triton Inference Server y NCCL. Después HIP/ROCm, que se parece mucho a CUDA y suma si quieres diferenciarte. Mojo, SYCL y OpenCL solo si tu trabajo lo pide.
+
 ## CUDA vs Triton
 
 ![De la petición a la GPU: Triton, TensorRT, CUDA, driver y GPU](../infografias/pila-de-software.png)
