@@ -513,7 +513,7 @@ Una empresa quiere usar vGPU para dar GPU a sus máquinas virtuales. ¿Qué debe
 - [Kubernetes: documentación](https://kubernetes.io/docs/home/)
 - [Slurm Workload Manager: visión general](https://slurm.schedmd.com/overview.html)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [Preguntas: IA](02-conocimientos-de-ia.md)
 

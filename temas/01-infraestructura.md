@@ -172,7 +172,7 @@ Se entrena en DGX y se corre en DRIVE.
 - [NVIDIA Jetson](https://developer.nvidia.com/embedded/jetson-modules)
 - [NVIDIA DRIVE](https://www.nvidia.com/en-us/self-driving-cars/)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [Resumen](07-resumen-una-pagina.md) · **Siguiente:** [Redes y datos](02-redes-y-datos.md)
 

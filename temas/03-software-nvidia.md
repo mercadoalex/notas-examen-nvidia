@@ -22,6 +22,58 @@ Plataforma para programar GPUs. Trae librerías.
 
 El driver y la versión de CUDA deben combinar.
 
+## CUDA, OpenCL, Mojo y otras opciones
+
+> **Salió en el examen real:** una pregunta sobre OpenCL y qué tiene que ver NVIDIA con él.
+
+**OpenCL** (Open Computing Language) es un **estándar abierto** para programar cálculo en paralelo en GPUs, CPUs y otros chips, de **muchas marcas**. Lo creó **Apple**, que lo pasó al grupo **Khronos** en 2008. NVIDIA es miembro de Khronos, ayudó a definir el estándar y sus GPUs lo soportan. Pero lo que NVIDIA ofrece como plataforma es **CUDA**, que salió antes (2007).
+
+| | CUDA | OpenCL |
+|---|---|---|
+| Dueño | NVIDIA | Estándar abierto (Khronos) |
+| Hardware | **Solo GPUs de NVIDIA** | NVIDIA, AMD, Intel, chips Arm, CPUs |
+| Librerías | Muchísimas: cuDNN, cuBLAS, NCCL, TensorRT | Pocas |
+| Frameworks de IA | PyTorch y TensorFlow están afinados sobre CUDA | Poco usado en IA |
+| Ventaja | Rendimiento y ecosistema | Portabilidad entre marcas |
+
+CUDA ganó en IA porque las librerías, las herramientas y los frameworks se construyeron sobre él.
+
+**Otras opciones que pueden aparecer:**
+
+| Nombre | Qué es |
+|---|---|
+| SYCL | Estándar abierto de Khronos, sobre C++ |
+| HIP / ROCm | La alternativa de AMD, parecida a CUDA |
+| OpenACC | Directivas para programar GPUs, con gran apoyo de NVIDIA |
+| **Mojo y MAX** | La alternativa nueva, de Modular (ver abajo) |
+
+### Mojo y MAX (Modular, ahora de Qualcomm)
+
+| Pieza | Qué es |
+|---|---|
+| **Mojo** | Lenguaje con sintaxis parecida a Python, pensado para código rápido. Se compila con MLIR y permite escribir código de GPU con una sintaxis parecida a CUDA. |
+| **MAX** | Plataforma de Modular para servir y ejecutar modelos de IA. Trae su propio compilador, runtime y kernels escritos en Mojo. |
+| **Idea central** | Escribir el código una vez y correrlo en GPUs de NVIDIA y AMD, y ahora también en aceleradores de Qualcomm, sin depender de CUDA |
+
+Según las noticias, **Qualcomm compró Modular** a mediados de 2026 (cerca de 3 a 4 mil millones de dólares, según la fuente), y Modular publicó Mojo 1.0 y su compilador con licencia abierta Apache 2.0. Modular dice que la misma base de código que corre en NVIDIA y AMD ahora puede apuntar a los chips de Qualcomm. Así que sí: **Mojo entra a la misma arena que CUDA**, pero como una alternativa nueva y todavía lejos del ecosistema de CUDA.
+
+Cuidado con dos cosas:
+- MAX **no es un reemplazo directo de CUDA**: es otra pila completa (compilador, runtime, kernels). En GPUs de NVIDIA sigue usando el driver de NVIDIA.
+- Es un tema nuevo y cambia rápido. Revisa las fuentes antes de afirmar detalles.
+
+**Para el examen:**
+
+| Si la pregunta dice... | Respuesta |
+|---|---|
+| Estándar abierto de cálculo paralelo en GPUs de muchas marcas | OpenCL (Khronos) |
+| Plataforma de cálculo paralelo de NVIDIA, solo en sus GPUs | CUDA |
+| ¿Quién creó OpenCL? | Apple, y lo mantiene Khronos |
+| ¿Qué papel tiene NVIDIA en OpenCL? | Es miembro de Khronos y sus GPUs lo soportan, pero su apuesta es CUDA |
+| Alternativa de AMD a CUDA | HIP / ROCm |
+| Lenguaje parecido a Python para código de GPU en varias marcas | Mojo |
+
+Es poco probable que Mojo salga en el examen Associate. Lo importante es saber que **CUDA es propio de NVIDIA y que OpenCL es el estándar abierto**.
+
 ## CUDA vs Triton
 
 ![De la petición a la GPU: Triton, TensorRT, CUDA, driver y GPU](../infografias/pila-de-software.png)
@@ -132,8 +184,11 @@ La lista exacta cambia con cada versión de vGPU: antes de comprar se revisa la 
 - [NVIDIA vGPU: documentación](https://docs.nvidia.com/vgpu/)
 - [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html)
 - [Docker: qué es un contenedor](https://www.docker.com/resources/what-container/)
+- [Khronos: OpenCL](https://www.khronos.org/opencl/)
+- [Modular y Qualcomm: Same code, new silicon](https://www.modular.com/blog/modular-and-qualcomm-same-code-new-silicon)
+- [Modular MAX](https://max.modular.com/)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [Redes y datos](02-redes-y-datos.md) · **Siguiente:** [Operaciones](04-operaciones-y-monitoreo.md)
 

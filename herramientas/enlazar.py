@@ -91,6 +91,10 @@ SOURCES = {
         ("NVIDIA Container Toolkit",
          "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html"),
         ("Docker: qué es un contenedor", "https://www.docker.com/resources/what-container/"),
+        ("Khronos: OpenCL", "https://www.khronos.org/opencl/"),
+        ("Modular y Qualcomm: Same code, new silicon",
+         "https://www.modular.com/blog/modular-and-qualcomm-same-code-new-silicon"),
+        ("Modular MAX", "https://max.modular.com/"),
     ],
     "temas/04-operaciones-y-monitoreo.md": [
         CERT, DCGM, GPUOP, MIG, K8S, SLURM,

@@ -128,7 +128,7 @@ Borde: Jetson, IGX, DRIVE. Entrenar el modelo del coche: DGX.
 - [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
 - [NVIDIA Docs Hub](https://docs.nvidia.com/)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [Historia](00-la-historia-completa.md) · **Siguiente:** [Infraestructura](01-infraestructura.md)
 

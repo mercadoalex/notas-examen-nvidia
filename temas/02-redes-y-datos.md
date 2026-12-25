@@ -227,7 +227,7 @@ Conjunto de tecnologías para mover datos rápido: GPUDirect RDMA, GPUDirect Sto
 - [NVIDIA DOCA SDK](https://docs.nvidia.com/doca/sdk/index.html)
 - [NCCL: guía de usuario](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [Infraestructura](01-infraestructura.md) · **Siguiente:** [Software](03-software-nvidia.md)
 

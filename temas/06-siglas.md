@@ -97,7 +97,7 @@
 - [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
 - [NVIDIA Docs Hub](https://docs.nvidia.com/)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [IA](05-fundamentos-de-ia.md) · **Siguiente:** [Preguntas: infraestructura](../preguntas/01-infraestructura.md)
 

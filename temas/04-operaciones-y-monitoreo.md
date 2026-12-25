@@ -267,7 +267,7 @@ Pueden usarse juntos. Salió solo una pregunta.
 - [NVIDIA Base Command Manager](https://www.nvidia.com/en-us/data-center/base-command/manager/)
 - [Base Command Manager: documentación](https://docs.nvidia.com/base-command-manager/)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [Software](03-software-nvidia.md) · **Siguiente:** [IA](05-fundamentos-de-ia.md)
 

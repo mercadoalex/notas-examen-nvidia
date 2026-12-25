@@ -830,7 +830,7 @@ Un banco quiere que su asistente de IA nunca dé consejos de inversión ni hable
 - [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
 - [NVIDIA Docs Hub](https://docs.nvidia.com/)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [Preguntas: infraestructura](01-infraestructura.md) · **Siguiente:** [Preguntas: operaciones](03-operaciones.md)
 

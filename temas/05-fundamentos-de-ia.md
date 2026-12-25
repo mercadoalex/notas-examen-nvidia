@@ -155,7 +155,7 @@ Patrón común: se entrena en la nube y se infiere en el borde.
 - [NVIDIA NeMo Guardrails (GitHub)](https://github.com/NVIDIA/NeMo-Guardrails)
 - [NVIDIA: entrenamiento vs inferencia](https://blogs.nvidia.com/blog/difference-deep-learning-training-inference-ai/)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [Operaciones](04-operaciones-y-monitoreo.md) · **Siguiente:** [Siglas](06-siglas.md)
 

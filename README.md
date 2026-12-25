@@ -76,5 +76,5 @@ Anotados por quien lo presentó el 2026-12-16.
 - [Kubernetes: documentación](https://kubernetes.io/docs/home/)
 - [Slurm Workload Manager: visión general](https://slurm.schedmd.com/overview.html)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 <!-- /fuentes -->

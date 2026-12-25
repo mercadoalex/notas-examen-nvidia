@@ -757,7 +757,7 @@ Las GPUs de un entrenamiento esperan datos y el almacenamiento está al límite 
 - [Página oficial del examen NCA-AIIO](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/)
 - [NVIDIA Docs Hub](https://docs.nvidia.com/)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Anterior:** [Siglas](../temas/06-siglas.md) · **Siguiente:** [Preguntas: IA](02-conocimientos-de-ia.md)
 

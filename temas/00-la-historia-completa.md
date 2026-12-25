@@ -413,7 +413,7 @@ Si recuerdas este hilo, no necesitas memorizar cada pieza por separado: sabes po
 - [Slurm Workload Manager: visión general](https://slurm.schedmd.com/overview.html)
 - [NVIDIA DCGM: documentación](https://docs.nvidia.com/datacenter/dcgm/latest/index.html)
 
-*Enlaces revisados el 2026-12-23. Confirma los datos clave en la documentación oficial.*
+*Enlaces revisados el 2026-12-25. Confirma los datos clave en la documentación oficial.*
 
 **Siguiente:** [Resumen](07-resumen-una-pagina.md)
 
